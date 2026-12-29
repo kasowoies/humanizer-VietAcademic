@@ -36,7 +36,7 @@
   bad_examples:
     - "Dữ liệu được thu thập bởi hệ thống cảm biến."
   good_examples:
-    - "Hệ thống cảm biến tự động thu thập dữ liệu."
+    - "Hệ thống cảm biến thu thập dữ liệu."
     - "Dữ liệu do hệ thống cảm biến thu thập."
 
 - id: VA-L1-03
@@ -52,7 +52,9 @@
   description: Remove 'một cách' before adjectives when translating English '-ly' adverbs.
   signals:
     regex:
-      - "\\bmột\\s+cách\\s+\\S+"
+      - "(?<!\\blà\\s)\\bmột\\s+cách\\s+\\S+"
+  exceptions:
+    - "'cách' là danh từ trong 'là một cách': Chưng cất tri thức là một cách mới để nén mô hình."
   bad_examples:
     - "Thuật toán xử lý một cách hiệu quả các yêu cầu đồng thời."
   good_examples:
@@ -94,7 +96,7 @@
   bad_examples:
     - "Mô hình đạt độ chính xác 95%; thời gian huấn luyện giảm 30%."
   good_examples:
-    - "Mô hình đạt độ chính xác 95%, đồng thời thời gian huấn luyện giảm 30%."
+    - "Mô hình đạt độ chính xác 95% và thời gian huấn luyện giảm 30%."
 
 - id: VA-L1-06
   name: Vietnamese Number Conventions
@@ -109,7 +111,9 @@
   description: Use decimal comma (94,7%) and period thousands separator (187.700.000) in formal Vietnamese.
   signals:
     regex:
-      - "(?<![\\w.])\\d+\\.\\d+\\s*(?:%|(?:tỷ|triệu|nghìn|USD|VNĐ|đồng|kg|km|m|giây|phút|giờ|lần)\\b)"
+      - "(?<![\\w.])(?![1-9]\\d{0,2}\\.\\d{3}(?!\\d|\\s*%))\\d+\\.\\d+\\s*(?:%|(?:tỷ|triệu|nghìn|USD|VNĐ|đồng|kg|km|m|giây|phút|giờ|lần)\\b)"
+  exceptions:
+    - "Đúng ba chữ số sau dấu chấm là phân cách hàng nghìn (1.521 lần), trừ khi phần nguyên bằng 0 (0.125 giây) hoặc theo sau là % (94.125%)."
   bad_examples:
     - "Độ chính xác đạt 94.7% trên tập kiểm thử."
   good_examples:
@@ -125,12 +129,12 @@
   min_occurrences: 3
   false_positive_risk: low
   che_do: [hoc-thuat]
-  description: Avoid three or more adjacent short clipped sentences. Join them with connectives and commas.
+  description: Avoid three or more adjacent short clipped sentences. Join them with connectives. Add a comma only where the sentence would misread without it.
   explanation: Two adjacent short sentences are valid academic cadence, because about 20% of Vietnamese academic sentences run under 8 syllables. Only a run of three or more reads as English syntax.
   bad_examples:
     - "Hệ thống không cảnh báo. Không ghi nhận lỗi. Không dừng tiến trình. Chỉ âm thầm ghi log."
   good_examples:
-    - "Hệ thống không cảnh báo và không ghi nhận lỗi, mà chỉ âm thầm lưu vào nhật ký hoạt động."
+    - "Hệ thống không cảnh báo và không ghi nhận lỗi mà chỉ âm thầm lưu vào nhật ký hoạt động."
 
 - id: VA-L1-08
   name: Colloquial Particles in Formal Register
@@ -149,7 +153,7 @@
   bad_examples:
     - "Mô hình này hoạt động khá ổn đấy nhé."
   good_examples:
-    - "Mô hình hoạt động ổn định trên tập kiểm thử."
+    - "Mô hình này hoạt động khá ổn định."
 
 - id: VA-L1-09
   name: Balanced Sino-Vietnamese Terminology
@@ -181,7 +185,7 @@
   bad_examples:
     - "Hệ thống triển khai hợp đồng thông minh trên nền tảng chuỗi khối để quản lý mã thông báo."
   good_examples:
-    - "Hệ thống triển khai smart contract trên nền tảng Ethereum để tự động hóa giao dịch."
+    - "Hệ thống triển khai smart contract trên nền tảng blockchain để quản lý token."
 
 - id: VA-L1-11
   name: Academic Pronouns and Third-Person Register
@@ -200,7 +204,7 @@
   bad_examples:
     - "Bạn có thể thấy thuật toán chạy rất nhanh và nó tối ưu bộ nhớ."
   good_examples:
-    - "Kết quả thực nghiệm cho thấy thuật toán có tốc độ xử lý cao và tối ưu bộ nhớ."
+    - "Thuật toán chạy rất nhanh và tối ưu bộ nhớ."
 
 - id: VA-L1-12
   name: Continuous Prose Over Bullet Lists
@@ -213,6 +217,8 @@
   false_positive_risk: medium
   che_do: [hoc-thuat]
   description: Prefer continuous paragraphs connected with logical subordinators over vertical bulleted lists.
+  exceptions:
+    - "Ba hạng mục song song trở lên (giới hạn, đóng góp, cấu hình) được tách thành danh sách có nhãn. Ba thông số so sánh trở lên thì đưa vào bảng."
   bad_examples:
     - "- Ưu điểm: Tốc độ xử lý cao.\n- Nhược điểm: Tốn bộ nhớ."
   good_examples:
@@ -228,7 +234,7 @@
   min_occurrences: 1
   false_positive_risk: low
   che_do: [hoc-thuat]
-  description: Connect clauses using formal subordinating conjunctions (và, là, khi, mà, nếu, trong khi, nhằm, thông qua, nhờ đó, qua đó, do đó, đồng thời, tuy nhiên).
+  description: Connect clauses using formal subordinating conjunctions (và, là, khi, mà, nếu, trong khi, nhằm, thông qua, nhờ đó, qua đó, do đó, đồng thời, tuy nhiên). Rotate the causal ones (nên, vì thế, vậy nên, do đó, cho nên) so none repeats.
   explanation: The phrase list below is the connective inventory the linter counts for density in VA-L1-01. Keep the two rules on one list.
   signals:
     phrases:
@@ -272,9 +278,9 @@
       - "nếu"
       - "khi"
   bad_examples:
-    - "Dữ liệu được làm sạch. Vậy nên mô hình học tốt hơn."
+    - "Dữ liệu được làm sạch trước khi huấn luyện. Điều đó làm độ chính xác của mô hình tăng."
   good_examples:
-    - "Dữ liệu được làm sạch trước khi huấn luyện, nhờ đó nâng cao độ chính xác của mô hình."
+    - "Dữ liệu được làm sạch trước khi huấn luyện nên độ chính xác của mô hình tăng."
 
 - id: VA-L1-14
   name: Curved Quotation Marks Standard
@@ -354,9 +360,9 @@
   explanation: Vietnamese marks possession by word order, so 'của' is only needed where the relation would otherwise be unclear. Chained 'của' is a calque of the English 'of' chain and of the Chinese 的 chain.
   signals:
     regex:
-      - "\\bcủa\\b[^,.!?\\n]{1,30}?\\bcủa\\b"
+      - "\\bcủa\\b(?:(?!\\b(?:và|hoặc|hay|nhưng|còn|với|thì)\\b)[^,.!?\\n]){1,30}?\\bcủa\\b"
   exceptions:
-    - "Hai 'của' thuộc hai cụm danh từ khác nhau, cách nhau bởi dấu phẩy, là hợp lệ."
+    - "Hai 'của' thuộc hai cụm danh từ khác nhau, cách nhau bởi dấu phẩy hoặc từ nối (và, hoặc, hay, nhưng, còn, với, thì), là hợp lệ."
   bad_examples:
     - "Hiệu năng của mô hình của hệ thống của nhóm nghiên cứu vẫn chưa ổn định."
   good_examples:
@@ -395,7 +401,9 @@
   false_positive_risk: medium
   che_do: [hoc-thuat, ky-thuat]
   description: Drop 'sẽ' when reporting results that already exist. Vietnamese does not need a tense marker where the context sets the time.
-  explanation: The marker is copied from the English future tense. Keep it only for genuine future work such as the Hướng phát triển section.
+  explanation: The marker is copied from the English future tense. Keep it only for genuine future work such as the Hướng phát triển section, and for a consequence or general rule.
+  exceptions:
+    - "'sẽ' nêu hệ quả hoặc quy tắc chung: Nếu bộ nhớ đầy thì hệ thống sẽ xóa bản ghi cũ."
   bad_examples:
     - "Sau khi huấn luyện, mô hình sẽ đạt độ chính xác 95% trên tập kiểm thử."
   good_examples:

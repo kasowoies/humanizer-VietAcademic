@@ -57,10 +57,21 @@ MUC_DANH_SACH = re.compile(r"^\s*(?:[\-\*\+•]\s+|\\item\b)")
 # Hàng bảng LaTeX kết thúc bằng & hoặc \\. Dấu & trong văn xuôi LaTeX luôn viết là \&.
 HANG_BANG_LATEX = re.compile(r"(?:(?<!\\)&|\\\\)\s*$")
 
+# Công thức đứng riêng thành khối, có thể trải trên nhiều dòng nhưng không vắt qua dòng trống.
+CONG_THUC_KHOI = re.compile(
+    r"\\begin\{(equation|align|gather|multline|eqnarray|displaymath|math)(\*?)\}.*?\\end\{\1\2\}"
+    r"|\$\$(?:(?!\n\s*\n).)+?\$\$|\\\[(?:(?!\n\s*\n).)+?\\\]",
+    re.S,
+)
+# Dấu $ đóng không đứng trước chữ số, để "$5 và $10" không bị coi là công thức.
+CONG_THUC_DONG = re.compile(r"(?<!\\)\$(?!\s)[^$\n]+?(?<![\s\\])\$(?!\d)|\\\(.+?\\\)")
+
 
 def phan_loai(text):
     """Trả về [(so_dong, noi_dung, loai)]. Tách văn xuôi khỏi tiêu đề, code, bảng."""
     ket_qua, trong_fence = [], False
+    # Giữ lại dấu xuống dòng để số dòng trong báo cáo không bị lệch.
+    text = CONG_THUC_KHOI.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
     for i, dong in enumerate(text.split("\n"), 1):
         d = dong.strip()
         if FENCE.match(d):
@@ -144,7 +155,7 @@ def ngu_canh(text, m, rong=90):
     return text[bat_dau:bat_dau + rong]
 
 
-TACH_CAU = re.compile(r"(?<![0-9])(?<=[\.\!\?…])\s+")
+TACH_CAU = re.compile(r"(?<![0-9])(?<=[\.\!\?…])(?<!\bet al\.)\s+")
 
 
 def tach_cau(doan):
@@ -180,6 +191,11 @@ def che_trich_dan(dong):
     khẩu ngữ hay xưng hô 'bạn'. Xem references/false-positives.md mục 6.
     """
     return TRICH_DAN.sub(lambda m: " " * len(m.group(0)), dong)
+
+
+def che_cong_thuc(dong):
+    """Thay công thức trong dòng bằng khoảng trắng cùng độ dài."""
+    return CONG_THUC_DONG.sub(lambda m: " " * len(m.group(0)), dong)
 
 
 # ------------------------------------------------------- luật lấy từ catalog
@@ -243,7 +259,7 @@ PHAN_DE_RE = catalog.bien_dich_cum_tu(CATALOG, "VA-L2-37")
 NANG_GIONG = catalog.bien_dich(CATALOG, "VA-L2-38")
 KE_CACH_NGHI_RE = catalog.bien_dich_cum_tu(CATALOG, "VA-L2-39")
 
-# Một hai lần "chứ không", "thay vì" trong một đoạn là bình thường. Từ lần thứ ba
+# Một hai lần "chứ không" trong một đoạn là bình thường. Từ lần thứ ba
 # thì đoạn văn đang gạt bỏ những cách hiểu chưa ai nêu ra.
 NGUONG_PHAN_DE = 3
 
@@ -275,18 +291,18 @@ def quet(text, che_do="hoc-thuat", nguong_cut=6, nguong_chuoi=3):
         return catalog.ap_dung_cho(CATALOG, MA_PATTERN[ma], che_do)
 
     for text_doan, moc in doan:
-        d = che_trich_dan(text_doan)
+        d = che_cong_thuc(che_trich_dan(text_doan))
         # Thay phần trong ngoặc bằng khoảng trắng cùng độ dài để vị trí khớp không bị lệch.
         d_ngoai_ngoac = re.sub(r"\([^)]*\)", lambda m: " " * len(m.group(0)), d)
         dong = lambda m: dong_tai(moc, m.start())
         if bat("gach-ngang"):
             for m in GACH_CHEN.finditer(d_ngoai_ngoac):
-                G("gach-ngang", dong(m), ngu_canh(d, m), "Tiếng Việt học thuật không dùng gạch ngang chen giữa câu. "
-                  "Tách thành hai câu hoặc thay bằng dấu phẩy và từ nối.")
+                G("gach-ngang", dong(m), ngu_canh(text_doan, m), "Tiếng Việt học thuật không dùng gạch ngang chen giữa câu. "
+                  "Tách thành hai câu hoặc thay bằng từ nối. Chỉ thêm dấu phẩy khi thiếu nó thì đọc sai nghĩa.")
         if bat("cham-phay"):
             for m in CHAM_PHAY.finditer(d):
-                G("cham-phay", dong(m), ngu_canh(d, m),
-                  "Tiếng Việt không dùng chấm phẩy giữa câu. Thay bằng dấu phẩy hoặc tách câu.")
+                G("cham-phay", dong(m), ngu_canh(text_doan, m),
+                  "Tiếng Việt không dùng chấm phẩy giữa câu. Thay bằng từ nối hoặc tách câu.")
         if bat("mot-cach"):
             for m in MOT_CACH.finditer(d):
                 G("mot-cach", dong(m), m.group(0), "Bỏ 'một cách', giữ nguyên tính từ (dấu vết dịch đuôi '-ly').")
@@ -358,7 +374,7 @@ def quet(text, che_do="hoc-thuat", nguong_cut=6, nguong_chuoi=3):
             if len(ds) >= NGUONG_PHAN_DE:
                 G("phan-de-day", dong(ds[0]),
                   f"{len(ds)} lần gạt bỏ trong một đoạn: " + ", ".join(m.group(0) for m in ds),
-                  "Mỗi 'chứ không', 'thay vì' gạt bỏ một cách hiểu chưa ai nêu. "
+                  "Mỗi 'chứ không' gạt bỏ một cách hiểu chưa ai nêu. "
                   "Chỉ giữ chỗ chặn một cách hiểu sai có thật, còn lại nói thẳng điều đúng.",
                   muc="nhe")
 
@@ -378,7 +394,7 @@ def quet(text, che_do="hoc-thuat", nguong_cut=6, nguong_chuoi=3):
             else:
                 if len(chuoi) >= nguong_chuoi:
                     G("cau-cut", dong_dau, " / ".join(chuoi)[:120],
-                      "Nối lại bằng dấu phẩy và từ nối. Nhịp câu cụt liên tiếp là cú pháp dịch tiếng Anh.")
+                      "Nối lại bằng từ nối. Nhịp câu cụt liên tiếp là cú pháp dịch tiếng Anh.")
                 chuoi = [c] if dem_am_tiet(c) <= nguong_cut else []
                 dong_dau = so_dong
             doan_truoc = k
@@ -476,7 +492,7 @@ TEN = {
     "ngoac-dien-giai": "Diễn giải nhét trong ngoặc đơn",
     "tham-chieu-ngoac": "Chỉ mục tham chiếu để trong ngoặc",
     "thuat-ngu-lech": "Thuật ngữ dịch thô lệch ngành",
-    "phan-de-day": "Gạt bỏ dày đặc ('chứ không', 'thay vì')",
+    "phan-de-day": "Gạt bỏ dày đặc bằng 'chứ không'",
     "nang-giong": "Nâng giọng bằng chữ văn vẻ",
     "ke-cach-nghi": "Kể cách tác giả suy nghĩ thay vì nêu kết quả"
 }

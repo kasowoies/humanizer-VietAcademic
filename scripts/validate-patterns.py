@@ -91,6 +91,9 @@ def validate_patterns():
                         f"[{f.name}:{pid}] '{t}' = '{v}' không nằm trong schema: {sorted(hop_le)}"
                     )
 
+            # Danh sách rỗng được linter hiểu là áp dụng cho mọi chế độ, nên lỗi cú pháp sẽ không lộ ra.
+            if not p.get("che_do"):
+                loi.append(f"[{f.name}:{pid}] che_do rỗng hoặc sai cú pháp, phải viết dạng [a, b]")
             for cd in p.get("che_do") or []:
                 if cd not in che_do_hop_le:
                     loi.append(f"[{f.name}:{pid}] che_do '{cd}' không nằm trong schema")

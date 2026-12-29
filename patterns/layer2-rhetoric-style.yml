@@ -305,8 +305,8 @@
   aggregation: single
   min_occurrences: 1
   false_positive_risk: low
-  che_do: [hoc-thuat, ky-thuat, cong-viec], doi-thuong
-  description: Ban em dashes (—), en dashes (–), and spaced hyphens ( - ) inside clauses. Use commas with connectives.
+  che_do: [hoc-thuat, ky-thuat, cong-viec, doi-thuong]
+  description: Ban em dashes (—), en dashes (–), and spaced hyphens ( - ) inside clauses. Join with a connective or split the sentence.
   signals:
     regex:
       - "(?<=\\s)[-–—](?=\\s)"
@@ -774,14 +774,13 @@
   min_occurrences: 3
   false_positive_risk: medium
   che_do: [hoc-thuat, ky-thuat]
-  description: Một đoạn văn dùng từ ba lần "chứ không" hoặc "thay vì" trở lên đang gạt bỏ những cách hiểu chưa ai nêu ra. Chỉ giữ chỗ chặn một cách hiểu sai có thật, còn lại nói thẳng điều đúng.
-  explanation: Đây là dạng nhỏ của VA-L2-34. Mỗi lần dùng riêng lẻ thì hợp lệ, nên linter chỉ đếm theo đoạn và chỉ báo từ lần thứ ba.
+  description: Một đoạn văn dùng từ ba lần "chứ không" trở lên đang gạt bỏ những cách hiểu chưa ai nêu ra. Chỉ giữ chỗ chặn một cách hiểu sai có thật, còn lại nói thẳng điều đúng.
+  explanation: Đây là dạng nhỏ của VA-L2-34. Mỗi lần dùng riêng lẻ thì hợp lệ, nên linter chỉ đếm theo đoạn và chỉ báo từ lần thứ ba. "Thay vì" không bị đếm, vì đó là cách viết gọn khi vế đối lập thật sự cần giữ.
   signals:
     phrases:
       - "chứ không"
-      - "thay vì"
   bad_examples:
-    - "Mô hình học từ dữ liệu thật chứ không phải dữ liệu tổng hợp, dùng bộ nhớ ngắn hạn thay vì bộ nhớ dài hạn, nên kết quả phản ánh hành vi thật chứ không phải hành vi được cấu hình."
+    - "Mô hình học từ dữ liệu thật chứ không phải dữ liệu tổng hợp, dùng bộ nhớ ngắn hạn chứ không dùng bộ nhớ dài hạn, nên kết quả phản ánh hành vi thật chứ không phải hành vi được cấu hình."
   good_examples:
     - "Mô hình học từ dữ liệu thật và dùng bộ nhớ ngắn hạn, nên kết quả phản ánh hành vi thật của hệ thống."
 
@@ -796,10 +795,10 @@
   false_positive_risk: medium
   che_do: [hoc-thuat]
   description: Bản viết lại được yêu cầu "học thuật hơn" thường đổi chữ thường sang chữ Hán Việt hiếm và thêm trạng từ nhấn mạnh. Văn nặng hơn nhưng không chính xác hơn. Nếu nghĩa không đổi thì giữ chữ thường.
-  explanation: Linter chỉ bắt vài chữ ít khi dùng đúng chỗ. "song" chỉ bị bắt khi đứng làm từ nối sau dấu phẩy hoặc đầu câu, không bắt "song song", "song phương", "song ngữ". Các chữ khác như khuyết, bao hàm, xác lập, triệt để, trọn vẹn, hiển nhiên thì model phải tự soát, vì chúng vẫn có chỗ dùng đúng.
+  explanation: Linter chỉ bắt vài chữ ít khi dùng đúng chỗ. "song" chỉ bị bắt khi đứng làm từ nối sau dấu phẩy hoặc đầu câu, không bắt "song song", "song phương", "song ngữ" hay họ Song trong trích dẫn. Các chữ khác như khuyết, bao hàm, xác lập, triệt để, trọn vẹn, hiển nhiên thì model phải tự soát, vì chúng vẫn có chỗ dùng đúng.
   signals:
     regex:
-      - "(?:,\\s*|^|[.!?]\\s+)song(?=[\\s,])(?!\\s+(?:song|phương|ngữ|hành|sinh|tử|toàn|thân)\\b)"
+      - "(?:,\\s*|^|[.!?]\\s+)song(?=[\\s,])(?!\\s+(?:song|phương|ngữ|hành|sinh|tử|toàn|thân|et\\s+al|và\\s+cộng\\s+sự)\\b)"
       - "\\bsuy\\s+xuyển\\b"
       - "\\btường\\s+minh\\s+(?:hóa|hoá)\\b"
   bad_examples:
