@@ -136,6 +136,10 @@ required_paths = (
     "references/registers.md",
     "references/chinese-source.md",
     "references/layer1-grammar-syntax.md",
+    "references/voice-samples.md",
+    "samples/README.md",
+    "samples/own/.gitkeep",
+    "samples/reference/.gitkeep",
     "benchmarks/rubric.md",
     "benchmarks/cases/academic-cases.json",
     "scripts/catalog.py",
@@ -150,7 +154,7 @@ if missing_paths:
 
 unreferenced = [
     path for path in required_paths
-    if path not in SKILL and path.rsplit("/", 1)[-1] not in README
+    if not path.endswith(".gitkeep") and path not in SKILL and path.rsplit("/", 1)[-1] not in README
 ]
 if unreferenced:
     raise SystemExit(

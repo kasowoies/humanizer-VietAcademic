@@ -1,3 +1,13 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Writing samples may be unpublished. Only the README and empty folders are public.
+samples/*
+!samples/README.md
+!samples/own/
+!samples/reference/
+samples/own/*
+samples/reference/*
+!samples/*/.gitkeep
+humanizer-samples/

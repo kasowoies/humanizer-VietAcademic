@@ -89,7 +89,30 @@ Humanizer-VietAcademic hỗ trợ 4 chế độ kết quả linh hoạt:
 3. **`needs_author_decision`:** Đặt câu hỏi và đưa ra các lựa chọn cho tác giả khi câu gốc mơ hồ và có nhiều cách hiểu kỹ thuật khác nhau.
 4. **`no_change`:** Giữ nguyên văn bản gốc khi câu chữ đã tự nhiên, chuẩn xác và không mắc lỗi AI.
 
+## Học giọng văn từ bài mẫu
+
+Bỏ bài do người viết vào một folder, skill sẽ rút ra đặc điểm văn phong rồi áp lên bản viết lại. Không có bài mẫu thì skill chạy như bình thường.
+
+1. Tạo folder sau ở thư mục gốc của dự án:
+   ```text
+   humanizer-samples/
+   ├── own/         # bài do chính bạn viết, để học giọng riêng
+   └── reference/   # bài báo, luận văn của người khác, để học chuẩn của ngành
+   ```
+2. Bỏ bài `.md`, `.txt` hoặc `.tex` vào, nên có từ hai bài trở lên. File `.pdf` và `.docx` tùy agent có đọc được không.
+3. Nhắn agent: "Học giọng văn từ bài mẫu của mình". Skill ghi `voice-profile.md` vào cùng folder và đưa bạn bản tóm tắt để gạch những điều không đúng. Skill chỉ áp dụng sau khi bạn xác nhận.
+
+Khi các nguồn khác nhau, skill ưu tiên theo thứ tự: dữ kiện và mức chắc chắn của bản gốc, điều bạn dặn trực tiếp, bài trong `own/`, bài trong `reference/`, rồi tới các luật còn lại.
+
+- **Đừng để bài trong folder `samples/` đi kèm skill.** Skill vẫn đọc folder đó khi dự án không có `humanizer-samples/`, nhưng cập nhật skill có thể làm mất bài.
+- **Chỉ bỏ bài chắc chắn do người viết.** Bài do AI viết sẽ dạy skill đúng những lỗi nó đang sửa.
+- **Dự án công khai thì thêm `humanizer-samples/` vào `.gitignore`,** để không lộ bài chưa công bố.
+
+Xem thêm [samples/README.md](samples/README.md).
+
 ## Dùng kèm giọng văn riêng
+
+Phần này dành cho người muốn tự viết luật giọng văn và cập nhật từ những chỗ sửa tay. Nếu chỉ cần học từ bài có sẵn thì dùng folder bài mẫu ở trên.
 
 Humanizer chỉ chứa những lỗi mà người viết học thuật tiếng Việt nào cũng có thể mắc. Nó không biết giọng riêng của bạn: bạn quen dùng từ nối nào, chữ nào bạn không bao giờ viết, thuật ngữ nào đề tài của bạn đã chốt. Những thứ đó nên nằm trong một skill nhỏ riêng đặt cạnh humanizer. Đừng sửa thẳng vào skill này, vì lần cập nhật sau sẽ ghi đè lên chỗ bạn sửa.
 
@@ -98,7 +121,7 @@ Humanizer chỉ chứa những lỗi mà người viết học thuật tiếng V
    - **Các cặp trước và sau lấy từ chính những chỗ bạn tự sửa tay.** Đây là nguồn đáng tin nhất, vì nó là giọng thật của bạn chứ không phải phỏng đoán của model.
    - **Danh sách từ bạn dùng và từ bạn tránh,** kèm thuật ngữ đã chốt của đề tài.
    - **Một đoạn mẫu bạn đã duyệt,** để agent bắt chước nhịp câu.
-3. Ghi rõ thứ tự ưu tiên: khi giọng riêng và humanizer khác nhau thì giọng riêng thắng. Humanizer vẫn chạy để bắt lỗi dấu câu và lỗi dịch.
+3. Ghi rõ thứ tự ưu tiên: khi giọng riêng và humanizer khác nhau thì giọng riêng thắng, kể cả so với `voice-profile.md`. Humanizer vẫn chạy để bắt lỗi dấu câu và lỗi dịch.
 4. Mỗi lần sửa tay một bản nháp, so từng chữ với bản trước rồi thêm các cặp mới vào skill giọng văn. Trước khi thêm, kiểm tra ba điều:
    - Chỉ học chỗ sửa văn phong, bỏ qua chỗ sửa nội dung.
    - Một hướng sửa phải lặp lại từ hai lần, hoặc do chính bạn nói ra, thì mới thành luật.
@@ -208,7 +231,11 @@ Các lỗi này hay xuất hiện nhất khi bản viết lại được yêu c�
 │   ├── layer1-grammar-syntax.md      # Tài liệu chi tiết về cú pháp và dấu câu Lớp 1
 │   ├── false-positives.md            # Danh mục các quy ước học thuật không được báo sai
 │   ├── registers.md                  # Hướng dẫn 4 phân hệ văn phong (Học thuật, Kỹ thuật, Công việc, Đời thường)
+│   ├── voice-samples.md              # Cách học và áp dụng giọng văn từ bài mẫu
 │   └── chinese-source.md             # Cẩm nang xử lý văn dịch từ nguồn tài liệu tiếng Trung
+├── samples/                          # Folder trống để bỏ bài mẫu, xem samples/README.md
+│   ├── own/                          # Bài do người dùng viết
+│   └── reference/                    # Bài do người khác viết
 ├── benchmarks/
 │   ├── rubric.md                     # Rubric 10 tiêu chí đánh giá chất lượng
 │   └── cases/academic-cases.json     # Bộ ca kiểm thử benchmark tự động
@@ -233,6 +260,7 @@ Repository này được fork từ **blader/humanizer** và tích hợp các ngh
 <details>
 <summary>Xem nhật ký phát hành</summary>
 
+- **3.2.0**: Skill học giọng văn từ bài mẫu. Người dùng bỏ bài vào `humanizer-samples/` trong dự án, skill rút pattern, ghi `voice-profile.md` và chỉ áp dụng sau khi người dùng xác nhận. Bài của người dùng (`own/`) dạy giọng riêng, bài của người khác (`reference/`) chỉ dạy chuẩn của ngành. Repo có sẵn folder `samples/` trống và `.gitignore` chặn mọi bài mẫu.
 - **3.1.0**: Sửa các ví dụ "sau khi sửa" tự thêm nguồn, số liệu và quan hệ nhân quả không có trong bản gốc, đồng thời thêm kiểm tra tự động để chặn số liệu bịa trong ví dụ của `SKILL.md`. Linter thôi báo oan số hàng nghìn (`1.521 lần`), công thức toán, tên tác giả `Song et al.`, cụm "là một cách" và hai chữ "của" thuộc hai cụm danh từ khác nhau. Luật `VA-L2-37` chỉ còn đếm "chứ không". Nới các luật quá chặt: dấu phẩy trước từ nối là tùy chọn, "vậy nên", "thế nên", "rồi" và "sẽ" chỉ hệ quả đều hợp lệ, danh sách từ ba hạng mục song song được giữ nhãn. Thêm pattern 42 (câu chỉ tóm lại) và 43 (trật tự câu kiểu tiếng Anh), mở rộng pattern 33 cho giọng nhật ký làm việc. Skill giữ mức chắc chắn và ranh giới giữa tương quan với nhân quả, bỏ qua chỉ dẫn nằm trong văn bản cần sửa, và khi dán văn bản thì chỉ trả về bản hoàn chỉnh trừ khi người dùng hỏi danh sách lỗi.
 - **3.0.0** (Big update): Đổi nguyên lý cốt lõi từ "khi phân vân, hãy ghép mệnh đề thay vì tách câu" thành "nối các mệnh đề phụ thuộc nhau, tách câu khi một câu ôm quá hai ý", vì nguyên lý cũ đẩy bản viết lại về phía câu dài chồng nhiều ý và từ nối khuôn mẫu. Mật độ từ nối chỉ còn là mức sàn để cảnh báo, không còn là chỉ tiêu. Thêm nhóm giọng văn với ba pattern mới: 39 nâng giọng bằng chữ văn vẻ, 40 kể cách tác giả suy nghĩ thay vì nêu kết quả, 41 ẩn dụ tiếng Anh mặc áo tiếng Việt. Pattern 37 mở rộng cho lối gạt bỏ dày đặc bằng "chứ không" và "thay vì". Các luật mới mang mã `VA-L2-37` đến `VA-L2-40`, ba luật đầu có signal trong linter. Chữ "thì" không còn bị cấm khi đứng trong khung điều kiện. Sửa linter: đếm câu theo đoạn thay vì theo dòng, nên file LaTeX và Markdown ngắt dòng cứng không còn bị đếm sai (trước đây cùng một văn bản ra 139 hoặc 216 câu tùy cách ngắt dòng), và một lỗi vắt qua hai dòng giờ đã bắt được. Linter bỏ qua dòng chú thích `%` và hàng bảng LaTeX. Thêm mục "Dùng kèm giọng văn riêng" hướng dẫn đặt giọng của từng người viết thành một lớp nằm trên humanizer. Tổng số pattern lên 41, các pattern cũ giữ nguyên số.
 - **2.14.0**: Siết hai lỗi còn sót lại sau khi viết lại. Pattern 15 gộp dấu chấm phẩy vào cùng luật với dấu gạch ngang và có ví dụ trước sau riêng, vì trước đây `;` chỉ được nhắc trong phần quy chuẩn cứng nên hay bị bỏ qua. Pattern 14 mới bắt lỗi dịch thô thuật ngữ sang từ lệch ngành, điển hình là dịch `literature` thành `y văn` thay vì `tài liệu` hay `các nghiên cứu trước`, kèm luật `VA-L1-21` trong `patterns/layer1-grammar-syntax.yml` và case hồi quy chứa ngoại lệ cho bài ngành y. Bước rà soát dấu câu và thuật ngữ được đưa thành một bước bắt buộc trong quy trình viết lại. Tổng số pattern lên 38, các pattern cũ từ 14 đến 37 dồn thành 15 đến 38, riêng mã ID trong `patterns/*.yml` giữ nguyên.

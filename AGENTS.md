@@ -15,6 +15,7 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 - `patterns/*.yml` is the machine-readable rule catalog. Each rule carries an ID, a severity, the registers it applies to, and its signal regex or phrase list.
 - `patterns/schema.json` defines the shape and the allowed enum values for those rules.
 - `references/*.md` holds the long-form guidance an agent reads only when a case calls for it.
+- `samples/` is an empty folder for the user's own texts. Git ignores everything in it except its README and the two `.gitkeep` files. Never commit a writing sample or a `voice-profile.md`.
 - `benchmarks/` holds the evaluation rubric and the standard cases.
 - `.claude-plugin/plugin.json` describes the Claude plugin and points its skill loader at the root `SKILL.md`.
 - `.claude-plugin/marketplace.json` lets users add this repo as a Claude marketplace.
@@ -27,7 +28,7 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 Keep `SKILL.md` and `README.md` in sync.
 
 - **Patterns:** The skill has 43 numbered patterns. If you add, remove, or renumber a pattern, update the README table, heading, `PATTERN_COUNT` in `scripts/validate-package.py`, and every pattern reference.
-- **Personal voice stays out:** This skill holds faults that any Vietnamese academic writer can have. One writer's word choices belong in their own voice layer, described in the README, not in this repo. Keep each pattern in the same section in both files, because the validator compares the groupings.
+- **Personal voice stays out:** This skill holds faults that any Vietnamese academic writer can have. One writer's word choices belong in their own voice layer, described in the README, or in their voice profile, not in this repo. The repo holds only the way to learn a voice (`references/voice-samples.md`). Keep each pattern in the same section in both files, because the validator compares the groupings.
 - **One source per rule:** Define a signal regex or phrase list once, in `patterns/*.yml`. Do not copy it into a script. `scripts/kiem_tra.py` maps its own error codes to pattern IDs and reads the signals from the catalog.
 - **Registers:** The `che_do` field decides which registers a rule applies to, and the linter skips a rule outside them. Update `references/registers.md` when you change that field.
 - **Examples:** An "After" example must use only facts stated in its "Before". `scripts/validate-package.py` catches invented numbers, so check names and causes by hand.
