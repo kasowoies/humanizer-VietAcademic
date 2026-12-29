@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
   "name": "humanizer",
   "owner": {
-    "name": "kkhanh-kas",
-    "url": "https://github.com/kkhanh-kas"
+    "name": "kasowoies",
+    "url": "https://github.com/kasowoies"
   },
   "description": "Install Humanizer-VietAcademic as a Claude plugin.",
   "plugins": [
