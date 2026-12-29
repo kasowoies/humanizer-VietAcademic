@@ -1,9 +1,9 @@
 # Layer 2: Vietnamese Rhetoric, Style and AI Writing Patterns
-# ID range: VA-L2-01 to VA-L2-40
+# ID range: VA-L2-01 to VA-L2-42
 # VA-L2-01 to VA-L2-19 dùng chung số với SKILL.md. Từ VA-L2-20 trở đi thì lệch,
 # vì SKILL.md chèn thêm hai pattern ở vị trí 20 và 21 từ bản 2.13.0.
-# Từ bản 3.0.0: VA-L2-37 thuộc pattern 37 của SKILL.md, còn VA-L2-38 đến VA-L2-40
-# là pattern 39 đến 41 trong nhóm giọng văn.
+# Từ bản 3.0.0: VA-L2-37 thuộc pattern 37 của SKILL.md, còn VA-L2-38 đến VA-L2-42
+# là pattern 39 đến 43 trong nhóm giọng văn.
 # Mã ID là tay nắm ổn định, số thứ tự trong SKILL.md thì không.
 
 - id: VA-L2-01
@@ -342,6 +342,8 @@
   false_positive_risk: medium
   che_do: [hoc-thuat]
   description: Transform formulaic bullet lists with bold mini-headers into continuous prose.
+  exceptions:
+    - "Ba hạng mục song song trở lên (giới hạn, đóng góp, cấu hình) được giữ nhãn in đậm."
   bad_examples:
     - "- **Hiệu năng:** Tốc độ xử lý tăng 20%.\n- **Chi phí:** Tiết kiệm 15% tài nguyên phần cứng."
   good_examples:
@@ -619,7 +621,7 @@
     - "### 3.1. Kiến trúc hệ thống\nHệ thống gồm 3 tầng chính..."
 
 - id: VA-L2-30
-  name: Presenting Discarded Versions
+  name: Discarded Versions and Work Log
   lop: 2
   category: content
   finding_type: warning
@@ -628,7 +630,9 @@
   min_occurrences: 1
   false_positive_risk: low
   che_do: [hoc-thuat, ky-thuat]
-  description: Describe current technical behavior rather than recounting replaced historical iterations.
+  description: Describe current technical behavior rather than recounting replaced historical iterations or the working process (run times, retries, in-house words).
+  exceptions:
+    - "Giữ ngày chạy, phiên bản và số lần thử khi chúng ảnh hưởng tới cách hiểu hoặc khả năng tái lập kết quả."
   bad_examples:
     - "Hàm này được viết lại để dùng bảng băm với độ phức tạp tìm kiếm O(1), thay cho cách tiếp cận cũ chạy vòng lặp tốn O(n²)."
   good_examples:
@@ -844,3 +848,40 @@
     - "Ba kỹ thuật nén đều chạm vào bài toán tiết kiệm băng thông ở một điểm nào đó, nhưng không kỹ thuật nào phủ hết, và bộ nén chỉ được thả vào ở tầng truyền tải."
   good_examples:
     - "Ba kỹ thuật nén đều giải quyết một phần bài toán tiết kiệm băng thông, tuy nhiên chưa kỹ thuật nào giải quyết đầy đủ. Bộ nén chỉ được đưa vào ở tầng truyền tải."
+
+- id: VA-L2-41
+  name: Câu chỉ tóm lại hoặc trỏ mục
+  lop: 2
+  category: rhetoric
+  finding_type: heuristic
+  scope: sentence
+  aggregation: single
+  min_occurrences: 1
+  false_positive_risk: high
+  che_do: [hoc-thuat, ky-thuat]
+  description: Câu lặp lại điều đoạn văn vừa nói, hoặc chỉ báo mục khác sẽ bàn tiếp mà không thêm ý nào. Bỏ câu đó và không viết câu đúc kết khác thay vào.
+  explanation: Không có signal, vì "Như vậy" mở một kết luận mới là hợp lệ và regex không phân biệt được hai trường hợp.
+  exceptions:
+    - "'Như vậy' mở một ý chính mới."
+    - "Đoạn giới thiệu bố cục ngắn ở đầu chương."
+  bad_examples:
+    - "Bộ nhớ đệm giảm số lần đọc đĩa từ 40 xuống 5. Như vậy, bộ nhớ đệm giúp giảm số lần đọc đĩa."
+  good_examples:
+    - "Bộ nhớ đệm giảm số lần đọc đĩa từ 40 xuống 5."
+
+- id: VA-L2-42
+  name: Trật tự câu kiểu tiếng Anh
+  lop: 2
+  category: syntax
+  finding_type: heuristic
+  scope: sentence
+  aggregation: single
+  min_occurrences: 1
+  false_positive_risk: high
+  che_do: [hoc-thuat, ky-thuat]
+  description: Chữ là tiếng Việt nhưng trật tự là tiếng Anh, như danh từ hóa một quyết định, mệnh đề bổ nghĩa chen giữa câu, hoặc giải nghĩa bằng ", tức X,". Đưa đối tượng đang bàn lên đầu rồi nói điều xảy ra với nó.
+  explanation: Không có signal, vì từng cấu trúc riêng lẻ vẫn có chỗ dùng đúng. Model phải tự soát khi viết lại.
+  bad_examples:
+    - "Quyết định dùng SQLite được đưa ra sau khi nhóm so sánh ba hệ quản trị."
+  good_examples:
+    - "SQLite được chọn sau khi nhóm so sánh ba hệ quản trị."

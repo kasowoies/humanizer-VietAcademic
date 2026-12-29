@@ -10,7 +10,7 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 
 ## Key files
 
-- `SKILL.md` is the repo's only skill file and the prompt agents read. It contains portable YAML metadata, 41 numbered patterns, their examples, and pointers to the bundled files below.
+- `SKILL.md` is the repo's only skill file and the prompt agents read. It contains portable YAML metadata, 43 numbered patterns, their examples, and pointers to the bundled files below.
 - `README.md` explains installation, use, patterns, and version history.
 - `patterns/*.yml` is the machine-readable rule catalog. Each rule carries an ID, a severity, the registers it applies to, and its signal regex or phrase list.
 - `patterns/schema.json` defines the shape and the allowed enum values for those rules.
@@ -26,10 +26,11 @@ Keep the skill portable. Do not write instructions that limit it to one or two a
 
 Keep `SKILL.md` and `README.md` in sync.
 
-- **Patterns:** The skill has 41 numbered patterns. If you add, remove, or renumber a pattern, update the README table, heading, `PATTERN_COUNT` in `scripts/validate-package.py`, and every pattern reference.
+- **Patterns:** The skill has 43 numbered patterns. If you add, remove, or renumber a pattern, update the README table, heading, `PATTERN_COUNT` in `scripts/validate-package.py`, and every pattern reference.
 - **Personal voice stays out:** This skill holds faults that any Vietnamese academic writer can have. One writer's word choices belong in their own voice layer, described in the README, not in this repo. Keep each pattern in the same section in both files, because the validator compares the groupings.
 - **One source per rule:** Define a signal regex or phrase list once, in `patterns/*.yml`. Do not copy it into a script. `scripts/kiem_tra.py` maps its own error codes to pattern IDs and reads the signals from the catalog.
 - **Registers:** The `che_do` field decides which registers a rule applies to, and the linter skips a rule outside them. Update `references/registers.md` when you change that field.
+- **Examples:** An "After" example must use only facts stated in its "Before". `scripts/validate-package.py` catches invented numbers, so check names and causes by hand.
 - **False positives:** A rule that fires on valid academic Vietnamese is a defect. Add the counter-example to `scripts/test-kiem-tra.py` before you narrow the rule.
 - **Version:** Keep the same version in `SKILL.md` under `metadata.version`, the first README version entry, and `.claude-plugin/plugin.json`. Do not add a top-level `version` field to the skill.
 - **Compatibility:** Keep install and use instructions neutral across agents. Names such as Claude Code, OpenCode, and Codex are examples, not limits.
@@ -72,5 +73,5 @@ upgrade notes that held them are no longer kept in this repo.
   `scripts/catalog.py` reads it, but no script applies it. Either make the linter
   subtract those phrases from a signal match, or drop the field from the schema.
 - **Benchmark coverage is half the target.** `benchmarks/cases/academic-cases.json`
-  holds 10 cases for the `hoc-thuat` register. The target is 20, drawn from real
+  holds 13 cases, 12 of them for the `hoc-thuat` register. The target is 20, drawn from real
   research prose.

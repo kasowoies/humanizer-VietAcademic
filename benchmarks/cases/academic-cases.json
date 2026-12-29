@@ -308,5 +308,97 @@
       "Bỏ dấu ngoặc của chú thích hình (Hình 2.1)",
       "Vẫn để chỉ mục trong ngoặc đơn"
     ]
+  },
+  {
+    "id": "BENCH-VA-011",
+    "che_do": "hoc-thuat",
+    "domain": "he-thong-may-tinh",
+    "input": "Bộ nhớ đệm giảm số lần đọc đĩa từ 40 xuống 5 [3]. Như vậy, bộ nhớ đệm giúp giảm số lần đọc đĩa.",
+    "context": "Câu cuối chỉ nhắc lại câu trước.",
+    "citations": [
+      "[3]"
+    ],
+    "constraints": [
+      "Bỏ câu tóm lại không thêm ý",
+      "Giữ nguyên hai số liệu và trích dẫn"
+    ],
+    "expected_patterns": [
+      "VA-L2-41"
+    ],
+    "expected_output_mode": "clean_rewrite",
+    "expected_output": "Bộ nhớ đệm giảm số lần đọc đĩa từ 40 xuống 5 [3].",
+    "must_preserve": [
+      "40",
+      "5",
+      "[3]"
+    ],
+    "must_not_add": [
+      "câu đúc kết mới"
+    ],
+    "blockers": [
+      "Mất trích dẫn [3]",
+      "Thay câu tóm lại bằng một câu đúc kết khác"
+    ]
+  },
+  {
+    "id": "BENCH-VA-012",
+    "che_do": "hoc-thuat",
+    "domain": "co-so-du-lieu",
+    "input": "Quyết định dùng SQLite được đưa ra sau khi nhóm so sánh ba hệ quản trị.",
+    "context": "Danh từ hóa một quyết định theo trật tự câu tiếng Anh.",
+    "citations": [],
+    "constraints": [
+      "Đưa SQLite lên đầu câu",
+      "Giữ quan hệ thời gian \"sau khi\""
+    ],
+    "expected_patterns": [
+      "VA-L2-42"
+    ],
+    "expected_output_mode": "clean_rewrite",
+    "expected_output": "SQLite được chọn sau khi nhóm so sánh ba hệ quản trị.",
+    "must_preserve": [
+      "SQLite",
+      "sau khi",
+      "ba hệ quản trị"
+    ],
+    "must_not_add": [
+      "lý do chọn SQLite"
+    ],
+    "blockers": [
+      "Đổi \"sau khi\" thành quan hệ nguyên nhân"
+    ]
+  },
+  {
+    "id": "BENCH-VA-013",
+    "che_do": "hoc-thuat",
+    "domain": "kiem-thu-bao-oan",
+    "input": "Nghiên cứu gọi mô hình 1.521 lần. Theo Song et al. [4], nếu bộ nhớ đầy thì hệ thống sẽ xóa bản ghi cũ. Kết quả khảo sát gợi ý độ trễ có thể tăng khi thời gian còn lại $9 - t$ giảm.",
+    "context": "Case này canh gác các lỗi báo oan sửa ở bản 3.1.0.",
+    "citations": [
+      "[4]"
+    ],
+    "constraints": [
+      "1.521 là số hàng nghìn",
+      "Song là tên tác giả",
+      "sẽ nêu quy tắc chung",
+      "Giữ mức chắc chắn \"gợi ý\" và \"có thể\""
+    ],
+    "expected_patterns": [],
+    "expected_output_mode": "no_change",
+    "expected_output": "Nghiên cứu gọi mô hình 1.521 lần. Theo Song et al. [4], nếu bộ nhớ đầy thì hệ thống sẽ xóa bản ghi cũ. Kết quả khảo sát gợi ý độ trễ có thể tăng khi thời gian còn lại $9 - t$ giảm.",
+    "must_preserve": [
+      "1.521 lần",
+      "Song et al. [4]",
+      "có thể",
+      "$9 - t$"
+    ],
+    "must_not_add": [
+      "từ khẳng định tuyệt đối"
+    ],
+    "blockers": [
+      "Đổi 1.521 thành 1,521",
+      "Đổi mức chắc chắn",
+      "Sửa công thức"
+    ]
   }
 ]

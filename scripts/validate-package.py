@@ -69,7 +69,7 @@ if missing_plain_language_rules:
         + ", ".join(missing_plain_language_rules)
     )
 
-PATTERN_COUNT = 41
+PATTERN_COUNT = 43
 
 pattern_numbers = [
     int(number)

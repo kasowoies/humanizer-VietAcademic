@@ -4,7 +4,7 @@ Humanizer-VietAcademic là công cụ tối ưu hóa văn phong học thuật ti
 
 ## Cách thức hoạt động
 
-Humanizer-VietAcademic xây dựng bộ 41 pattern trên cơ sở danh mục [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) của Wikipedia, kết hợp với hệ thống quy chuẩn ngữ pháp, nhịp điệu và dấu câu của văn bản học thuật tiếng Việt.
+Humanizer-VietAcademic xây dựng bộ 43 pattern trên cơ sở danh mục [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) của Wikipedia, kết hợp với hệ thống quy chuẩn ngữ pháp, nhịp điệu và dấu câu của văn bản học thuật tiếng Việt.
 
 > **Nguyên lý cốt lõi:** *Nối các mệnh đề phụ thuộc nhau, tách câu khi một câu ôm quá hai ý.*
 
@@ -12,7 +12,7 @@ Tiếng Anh ngắt câu bằng dấu câu, còn tiếng Việt nối câu bằng
 
 ### Quy chuẩn cứng cho văn học thuật tiếng Việt
 
-- **Không dùng dấu gạch ngang giữa câu:** Cấm dùng dấu gạch ngang (`—`, `–`) hoặc ` - ` để chen ngang ý giữa câu. Hãy thay bằng dấu phẩy và từ nối.
+- **Không dùng dấu gạch ngang giữa câu:** Cấm dùng dấu gạch ngang (`—`, `–`) hoặc ` - ` để chen ngang ý giữa câu. Hãy thay bằng từ nối hoặc tách câu. Dấu phẩy trước từ nối là tùy chọn, chỉ cần khi thiếu nó thì đọc sai nghĩa.
 - **Không dùng dấu chấm phẩy:** Văn xuôi tiếng Việt hiện đại không dùng dấu chấm phẩy (`;`), chỉ dùng dấu phẩy và dấu chấm.
 - **Bảo toàn nguyên vẹn trích dẫn:** Tuyệt đối giữ nguyên vị trí và ký hiệu trích dẫn tài liệu tham khảo (`[1]`, `[3-5]`, `(Nguyen et al., 2024)`) cũng như các biểu thức toán học.
 - **Chuẩn hóa ngoặc kép cong:** Luôn dùng ngoặc kép cong `“ ”` (không dùng ngoặc kép thẳng `" "`).
@@ -84,14 +84,18 @@ Humanizer chỉ chứa những lỗi mà người viết học thuật tiếng V
    - **Danh sách từ bạn dùng và từ bạn tránh,** kèm thuật ngữ đã chốt của đề tài.
    - **Một đoạn mẫu bạn đã duyệt,** để agent bắt chước nhịp câu.
 3. Ghi rõ thứ tự ưu tiên: khi giọng riêng và humanizer khác nhau thì giọng riêng thắng. Humanizer vẫn chạy để bắt lỗi dấu câu và lỗi dịch.
-4. Mỗi lần sửa tay một bản nháp, so từng chữ với bản trước rồi thêm các cặp mới vào skill giọng văn.
+4. Mỗi lần sửa tay một bản nháp, so từng chữ với bản trước rồi thêm các cặp mới vào skill giọng văn. Trước khi thêm, kiểm tra ba điều:
+   - Chỉ học chỗ sửa văn phong, bỏ qua chỗ sửa nội dung.
+   - Một hướng sửa phải lặp lại từ hai lần, hoặc do chính bạn nói ra, thì mới thành luật.
+   - Nếu hơn 30% số chữ thay đổi thì xác nhận lại đó là chữ bạn sửa tay, vì có thể agent đã viết lại đoạn đó.
 
-Hai lưu ý khi dùng trong một chuỗi agent:
+Ba lưu ý khi dùng trong một chuỗi agent:
 
+- **Bản nháp đã ổn thì chỉ sửa đúng chỗ được chỉ ra.** Chạy `kiem_tra.py` rồi sửa từng chỗ linter và skill giọng văn báo. Viết lại toàn văn thêm một lượt dễ đẩy giọng lên chữ hiếm (pattern 39).
 - **Dàn ý nên ghi luận điểm dạng từ khóa.** Dàn ý viết thành câu hoàn chỉnh thường bị chép nguyên vào bản nháp, kéo theo cả lý do trình bày của người lập dàn ý (pattern 40). Humanizer chạy sau cùng không gỡ được lỗi sinh ra từ đầu.
 - **Không đưa nguyên văn khóa luận hay bài báo chưa công bố vào một repo công khai,** kể cả làm ví dụ. Phần mềm kiểm tra đạo văn có thể báo trùng với chính bài của bạn.
 
-## Bộ 41 pattern
+## Bộ 43 pattern
 
 ### Nhóm nội dung
 
@@ -149,7 +153,7 @@ Hai lưu ý khi dùng trong một chuỗi agent:
 | 30 | **Lên gân triết lý, giả vờ hé lộ chân lý** | "Vấn đề cốt lõi thực chất nằm ở chỗ các vi dịch vụ giao tiếp qua mạng có độ trễ cao" | "Các vi dịch vụ giao tiếp qua mạng có độ trễ cao" |
 | 31 | **Thông báo sắp trình bày điều gì** | "Hãy cùng tìm hiểu giao thức TCP. Giao thức này đảm bảo truyền dữ liệu tin cậy..." | "Giao thức TCP đảm bảo truyền dữ liệu tin cậy qua cơ chế bắt tay ba bước" |
 | 32 | **Lặp lại tiêu đề ngay câu đầu tiên** | "### 3.1. Kiến trúc hệ thống\nKiến trúc hệ thống đóng vai trò quan trọng..." | Trình bày trực tiếp nội dung kiến trúc ngay dưới tiêu đề |
-| 33 | **Mô tả phiên bản cũ đã bị loại bỏ** | "Hàm này được viết lại để dùng bảng băm O(1), thay cho cách tiếp cận cũ tốn O(n²)" | "Hàm dùng bảng băm với độ phức tạp tìm kiếm O(1)" |
+| 33 | **Mô tả phiên bản cũ hoặc nhật ký làm việc** (giờ chạy, số lần gửi lại, chữ nội bộ) | "Hàm này được viết lại để dùng bảng băm O(1), thay cho cách tiếp cận cũ tốn O(n²)" | "Hàm dùng bảng băm với độ phức tạp tìm kiếm O(1)" |
 | 34 | **Câu cụt kịch tính, ngắt câu gãy khúc** | "Hệ thống không ghi nhận lỗi. Không cảnh báo. Chỉ âm thầm ghi log." | "Hệ thống không ghi nhận lỗi và không cảnh báo mà chỉ âm thầm ghi log" |
 | 35 | **Ẩn dụ, ví von sáo mòn** | "Dữ liệu sạch là chiếc chìa khóa vạn năng mở ra cánh cửa thành công..." | "Mô hình học máy cần dữ liệu sạch để đạt kết quả tốt" |
 | 36 | **Mở đầu bộc bạch giả tạo** | "Thành thật mà nói, việc tối ưu thời gian phản hồi là..." | "Tối ưu thời gian phản hồi là một thách thức không đơn giản" |
@@ -158,13 +162,15 @@ Hai lưu ý khi dùng trong một chuỗi agent:
 
 ### Nhóm giọng văn
 
-Ba lỗi này hay xuất hiện nhất khi bản viết lại được yêu cầu "học thuật hơn".
+Các lỗi này hay xuất hiện nhất khi bản viết lại được yêu cầu "học thuật hơn".
 
 | # | Pattern | Trước khi sửa | Sau khi sửa |
 |---|---------|--------|-------|
 | 39 | **Nâng giọng bằng chữ văn vẻ** | "được tường minh hóa trong Bảng 4.2, song phương pháp vẫn khuyết khả năng..." | "Bảng 4.2 trình bày kết quả. Phương pháp chưa xử lý được..." |
 | 40 | **Kể cách tác giả suy nghĩ thay vì nêu kết quả** | "Đọc theo hàng thì không hàng nào đạt đủ bốn tiêu chí, và chỗ trống hiện ra bằng mắt" | "Chưa thuật toán nào đáp ứng đủ cả bốn tiêu chí" |
 | 41 | **Ẩn dụ tiếng Anh mặc áo tiếng Việt** | "đều chạm vào bài toán... không kỹ thuật nào phủ hết... được thả vào" | "đều giải quyết một phần bài toán... chưa giải quyết đầy đủ... được đưa vào" |
+| 42 | **Câu chỉ tóm lại hoặc trỏ mục** | "giảm số lần đọc đĩa từ 40 xuống 5. Như vậy, bộ nhớ đệm giúp giảm số lần đọc đĩa." | "giảm số lần đọc đĩa từ 40 xuống 5." |
+| 43 | **Trật tự câu kiểu tiếng Anh** | "Quyết định dùng SQLite được đưa ra sau khi nhóm so sánh ba hệ quản trị" | "SQLite được chọn sau khi nhóm so sánh ba hệ quản trị" |
 
 ## Ví dụ minh họa thực tế (Full example)
 
@@ -178,7 +184,7 @@ Ba lỗi này hay xuất hiện nhất khi bản viết lại được yêu cầ
 
 ```text
 .
-├── SKILL.md                          # Prompt chính điều phối kỹ năng và 41 pattern
+├── SKILL.md                          # Prompt chính điều phối kỹ năng và 43 pattern
 ├── patterns/
 │   ├── schema.json                   # JSON schema chuẩn hóa định dạng các pattern
 │   ├── layer1-grammar-syntax.yml     # Quy tắc Lớp 1: Ngữ pháp, dấu câu và nhịp điệu
@@ -212,6 +218,7 @@ Repository này được fork từ **blader/humanizer** và tích hợp các ngh
 <details>
 <summary>Xem nhật ký phát hành</summary>
 
+- **3.1.0**: Sửa các ví dụ "sau khi sửa" tự thêm nguồn, số liệu và quan hệ nhân quả không có trong bản gốc, đồng thời thêm kiểm tra tự động để chặn số liệu bịa trong ví dụ của `SKILL.md`. Linter thôi báo oan số hàng nghìn (`1.521 lần`), công thức toán, tên tác giả `Song et al.`, cụm "là một cách" và hai chữ "của" thuộc hai cụm danh từ khác nhau. Luật `VA-L2-37` chỉ còn đếm "chứ không". Nới các luật quá chặt: dấu phẩy trước từ nối là tùy chọn, "vậy nên", "thế nên", "rồi" và "sẽ" chỉ hệ quả đều hợp lệ, danh sách từ ba hạng mục song song được giữ nhãn. Thêm pattern 42 (câu chỉ tóm lại) và 43 (trật tự câu kiểu tiếng Anh), mở rộng pattern 33 cho giọng nhật ký làm việc. Skill giữ mức chắc chắn và ranh giới giữa tương quan với nhân quả, bỏ qua chỉ dẫn nằm trong văn bản cần sửa, và khi dán văn bản thì chỉ trả về bản hoàn chỉnh trừ khi người dùng hỏi danh sách lỗi.
 - **3.0.0** (Big update): Đổi nguyên lý cốt lõi từ "khi phân vân, hãy ghép mệnh đề thay vì tách câu" thành "nối các mệnh đề phụ thuộc nhau, tách câu khi một câu ôm quá hai ý", vì nguyên lý cũ đẩy bản viết lại về phía câu dài chồng nhiều ý và từ nối khuôn mẫu. Mật độ từ nối chỉ còn là mức sàn để cảnh báo, không còn là chỉ tiêu. Thêm nhóm giọng văn với ba pattern mới: 39 nâng giọng bằng chữ văn vẻ, 40 kể cách tác giả suy nghĩ thay vì nêu kết quả, 41 ẩn dụ tiếng Anh mặc áo tiếng Việt. Pattern 37 mở rộng cho lối gạt bỏ dày đặc bằng "chứ không" và "thay vì". Các luật mới mang mã `VA-L2-37` đến `VA-L2-40`, ba luật đầu có signal trong linter. Chữ "thì" không còn bị cấm khi đứng trong khung điều kiện. Sửa linter: đếm câu theo đoạn thay vì theo dòng, nên file LaTeX và Markdown ngắt dòng cứng không còn bị đếm sai (trước đây cùng một văn bản ra 139 hoặc 216 câu tùy cách ngắt dòng), và một lỗi vắt qua hai dòng giờ đã bắt được. Linter bỏ qua dòng chú thích `%` và hàng bảng LaTeX. Thêm mục "Dùng kèm giọng văn riêng" hướng dẫn đặt giọng của từng người viết thành một lớp nằm trên humanizer. Tổng số pattern lên 41, các pattern cũ giữ nguyên số.
 - **2.14.0**: Siết hai lỗi còn sót lại sau khi viết lại. Pattern 15 gộp dấu chấm phẩy vào cùng luật với dấu gạch ngang và có ví dụ trước sau riêng, vì trước đây `;` chỉ được nhắc trong phần quy chuẩn cứng nên hay bị bỏ qua. Pattern 14 mới bắt lỗi dịch thô thuật ngữ sang từ lệch ngành, điển hình là dịch `literature` thành `y văn` thay vì `tài liệu` hay `các nghiên cứu trước`, kèm luật `VA-L1-21` trong `patterns/layer1-grammar-syntax.yml` và case hồi quy chứa ngoại lệ cho bài ngành y. Bước rà soát dấu câu và thuật ngữ được đưa thành một bước bắt buộc trong quy trình viết lại. Tổng số pattern lên 38, các pattern cũ từ 14 đến 37 dồn thành 15 đến 38, riêng mã ID trong `patterns/*.yml` giữ nguyên.
 - **2.13.0**: Bổ sung 2 pattern về dấu ngoặc đơn, nâng tổng số lên 37. `VA-L2-36` bắt mệnh đề tiếng Việt bị nhét vào trong ngoặc thay vì viết thành lời văn, `VA-L1-20` bắt chỉ mục tham chiếu kiểu `(mục 3.2)` lẽ ra phải dẫn bằng `ở mục 3.2`. Cả hai đã nối vào `scripts/kiem_tra.py` và có case hồi quy chống báo oan cho trích dẫn, chú thích hình bảng và chú giải thuật ngữ tiếng Anh. Hai pattern chèn vào vị trí 20 và 21 trong nhóm văn phong, các pattern cũ từ 20 đến 35 dồn thành 22 đến 37, riêng mã ID trong `patterns/*.yml` giữ nguyên.

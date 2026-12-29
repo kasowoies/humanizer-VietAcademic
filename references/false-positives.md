@@ -5,7 +5,7 @@ This reference defines valid Vietnamese academic conventions that must **NEVER**
 ## What NOT to Flag
 
 ### 1. Long, Compound Sentences
-- **Standard:** Sentences running 25 to 45 syllables connected logically by commas and subordinating connectives (*nhờ đó, qua đó, trong khi, đồng thời*) are the norm in Vietnamese scientific writing.
+- **Standard:** Sentences running 25 to 45 syllables connected logically by subordinating connectives, with or without a comma before them, (*nhờ đó, qua đó, trong khi, đồng thời*) are the norm in Vietnamese scientific writing.
 - **Rule:** Do NOT shorten a sentence simply because it is long, provided it preserves its logical thread. Split it only when it stacks separate claims.
 
 ### 2. High Density of Sino-Vietnamese Terminology
@@ -16,6 +16,13 @@ This reference defines valid Vietnamese academic conventions that must **NEVER**
 ### 2a. `thì` in a Condition or Topic Frame
 - **Standard:** *“Mẫu nào thiếu nhãn thì sẽ được loại khỏi tập huấn luyện.”* and *“Nếu mẫu quá nhỏ thì kết quả không ổn định.”* are formal written Vietnamese.
 - **Rule:** Flag *thì* only as filler at the end of a phrase (*trong bối cảnh hiện nay thì*).
+
+### 2b. Function Words
+- **Standard:** *sẽ, được, cũng, lại, vẫn, hề, này* carry tense, contrast or emphasis. *“Nếu bộ nhớ đầy thì hệ thống sẽ xóa bản ghi cũ.”* is correct.
+- **Rule:** Do not strip them as filler. Filler is decorative wording and self-defense. Drop *sẽ* only when it reports a result that already exists (`VA-L1-19`).
+
+### 2c. Everyday Connectives
+- **Standard:** *vậy nên, thế nên* and *rồi* (two steps in sequence) are valid in formal prose.
 
 ### 3. Subject Ellipsis
 - **Standard:** Omission of grammatical subject across sequential sentences where context is established.
@@ -41,6 +48,10 @@ This reference defines valid Vietnamese academic conventions that must **NEVER**
 - **Standard:** Parentheses holding a foreign-language term (`(self-attention)`), a full-form-plus-abbreviation pair (`(multi-agent system, MAS)`), a figure, table, appendix or equation callout (`(Hình 2.1)`, `(Bảng 3.4)`, `(Phụ lục A)`), a Vietnamese noun phrase with no verb (`(mô hình sinh văn bản)`), a citation (`(Nguyễn và cộng sự, 2024)`), or a statistic (`(n = 30)`, `(p < 0,05)`).
 - **Rule:** Flag a parenthesis ONLY when its content is a Vietnamese clause carrying a verb (VA-L2-36), or a bare section pointer such as `(mục 3.2)` (VA-L1-20). Never strip a term gloss. When a clause must come out of the brackets, shrink the parenthesis back to the foreign term instead of deleting it.
 
-### 9. Field Terms Used in Their Own Field
+### 9. Labeled Lists of Parallel Items
+- **Standard:** Three or more parallel items, such as limitations, contributions or configurations, may stand as a list with bold labels.
+- **Rule:** Flag a labeled list (`VA-L1-12`, `VA-L2-16`) only when it breaks up an argument or holds fewer than three items.
+
+### 10. Field Terms Used in Their Own Field
 - **Standard:** *“Y văn”* is the standard word for *literature* in medical and clinical writing.
 - **Rule:** Flag it (VA-L1-21) only outside medicine, where *tài liệu* or *các nghiên cứu trước* is the natural choice. The same logic applies to every domain term: judge it against the field of the draft, not against the dictionary.

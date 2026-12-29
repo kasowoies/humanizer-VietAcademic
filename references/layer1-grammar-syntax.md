@@ -10,21 +10,21 @@ This reference details the foundational grammatical, punctuation, and structural
 | `VA-L1-02` | Passive Calque | Syntax | Sentence | Error | Eliminate `được ... bởi` frame; convert to active voice or `do ...` |
 | `VA-L1-03` | Adverbial Calque | Syntax | Phrase | Warning | Drop `một cách` before adjectives |
 | `VA-L1-04` | Nominalization | Syntax | Document | Warning | Reduce overuse of `sự, việc, tính, quá trình` |
-| `VA-L1-05` | Semicolons | Punctuation | Sentence | Error | Semicolons are prohibited; use commas or separate sentences |
+| `VA-L1-05` | Semicolons | Punctuation | Sentence | Error | Semicolons are prohibited; use a connective or separate sentences |
 | `VA-L1-06` | Numbers | Punctuation | Token | Warning | Use decimal comma (`94,7%`) and period thousands (`187.700.000`) |
 | `VA-L1-07` | Clipped Runs | Cadence | Paragraph | Error | Ban consecutive clipped sentences; string clauses with connectives |
 | `VA-L1-08` | Spoken Particles | Register | Token | Error | Ban colloquial particles (`ạ, nhé, nha, nhỉ, đấy, thôi, kiểu như, á`) |
 | `VA-L1-09` | Sino-Vietnamese | Style | Phrase | Preference | Sino-Vietnamese for academic concepts; pure Vietnamese for verbs |
 | `VA-L1-10` | English Terms | Style | Token | Preference | Preserve established technical terms (`smart contract, blockchain, token`) |
 | `VA-L1-11` | Academic Pronouns | Pronouns | Sentence | Error | Ban `bạn` and inanimate `nó`; use `chúng tôi/tác giả` or ellipsis |
-| `VA-L1-12` | Continuous Prose | Cadence | Paragraph | Preference | Prefer continuous paragraphs over formulaic vertical lists |
+| `VA-L1-12` | Continuous Prose | Cadence | Paragraph | Preference | Prefer continuous paragraphs over formulaic vertical lists, except for three or more parallel items |
 | `VA-L1-13` | Connective Table | Cadence | Sentence | Preference | Use formal connectives (`nhờ đó, qua đó, trong khi, đồng thời`) |
 | `VA-L1-14` | Curved Quotes | Punctuation | Token | Warning | Require curved quotation marks (`“ ”`); straight quotes are prohibited |
 | `VA-L1-15` | Chinese Calques | Syntax | Phrase | Warning | Strip helper verbs (`tiến hành thực hiện`) calqued from Chinese |
 | `VA-L1-16` | Dates | Punctuation | Token | Warning | Write dates as `18/6/2026`; reject month-first order and English month names |
 | `VA-L1-17` | Chained `của` | Syntax | Phrase | Warning | Never chain two `của` inside one noun phrase |
 | `VA-L1-18` | Plural Marker | Syntax | Phrase | Preference | Drop `các`/`những` before mass nouns (`dữ liệu`, `thông tin`) |
-| `VA-L1-19` | Future Marker | Syntax | Phrase | Preference | Drop `sẽ` when reporting results that already exist |
+| `VA-L1-19` | Future Marker | Syntax | Phrase | Preference | Drop `sẽ` when reporting results that already exist; keep it for consequences and general rules |
 | `VA-L1-20` | Bracketed Cross-Reference | Punctuation | Sentence | Warning | Introduce a section pointer with `ở mục 3.2`; do not park it as `(mục 3.2)` |
 | `VA-L1-21` | Field-Mismatched Terms | Style | Phrase | Warning | Translate `literature` as `tài liệu`, not `y văn`, outside medical writing |
 
@@ -36,7 +36,8 @@ This reference details the foundational grammatical, punctuation, and structural
 Vietnamese academic sentences maintain cohesion through subordinating conjunctions located within clauses rather than discourse adverbs standing at the head of every sentence.
 - **Recommended connectives:** *và, là, khi, mà, nếu, còn, trong khi, nhằm, thông qua, nhờ đó, qua đó, do đó, đồng thời, tuy nhiên, mặc dù, vì thế, cho nên, bên cạnh đó, ngoài ra*.
 - **Prefer common to literary:** write *tuy nhiên* or *nhưng*, not *song* (`VA-L2-38`).
-- **Avoid in formal text:** *vậy nên, thế nên, bởi vậy, rồi*.
+- **Rotate causal connectives:** use *nên, vì thế, vậy nên, thế nên, do đó, cho nên* in turn so none repeats. Use *rồi* for two steps in sequence.
+- **Do not add a relation:** write *do đó* or *nhờ đó* only when the draft states the cause.
 - **`thì` depends on its job:** valid in a condition or topic frame (*nếu … thì*, *mẫu nào thiếu nhãn thì sẽ được loại*), wrong only as filler at the end of a phrase (*trong bối cảnh hiện nay thì*, `VA-L2-23`).
 - **Density is a floor:** below 3 per 100 syllables the sentences stand apart. Around 4–5 is normal. Never add a connective only to raise the number, because a stock transition at the head of every sentence is its own AI pattern.
 
@@ -48,7 +49,8 @@ Vietnamese academic sentences maintain cohesion through subordinating conjunctio
 - **The linter counts sentences per paragraph:** hard line breaks inside a paragraph, as in LaTeX and Markdown source, do not end a sentence.
 
 ### 3. Punctuation Invariants (`VA-L1-05`, `VA-L1-06`, `VA-L1-14`, `VA-L1-16`)
-- **No dashes inside sentences:** Do not use `—`, `–`, or spaced ` - ` to interrupt a sentence. Replace with commas plus connectives.
+- **No dashes inside sentences:** Do not use `—`, `–`, or spaced ` - ` to interrupt a sentence. Join with a connective or split the sentence.
+- **A comma before a connective is optional:** add one before *và, nên, nhưng, vì, thì, còn* only when the sentence would misread without it.
 - **No semicolons:** Vietnamese prose requires only commas and periods. A semicolon stays only inside code blocks, formulas, and verbatim quotations.
 - **Curved quotation marks:** Always use `“ ”` instead of `" "`.
 - **Dates:** Write `18/6/2026`, never `06/18/2026` and never `June 18, 2026`.
