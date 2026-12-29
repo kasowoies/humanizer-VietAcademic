@@ -52,7 +52,6 @@ Sau đó nhắn "Học giọng văn từ bài mẫu của mình". Skill ghi `voi
 
 - Chỉ bỏ bài chắc chắn do người viết, nên có từ hai bài trở lên.
 - Đừng để bài trong folder `samples/` đi kèm skill, vì cập nhật có thể làm mất bài.
-- Dự án công khai thì thêm `humanizer-samples/` vào `.gitignore`.
 
 Chi tiết ở [samples/README.md](samples/README.md).
 
@@ -193,6 +192,6 @@ Muốn sửa skill thì đọc [AGENTS.md](AGENTS.md) trước.
 
 ## Ghi công và giấy phép
 
-Repo được fork từ [blader/humanizer](https://github.com/blader/humanizer) (cấu trúc pattern và prompt gốc), kết hợp thiết kế luật và benchmark từ [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) của longhang2004. Cả hai dùng giấy phép MIT.
+Repo được fork từ [blader/humanizer](https://github.com/blader/humanizer) (cấu trúc pattern và prompt gốc), kết hợp thiết kế luật và benchmark từ [vietnamese-humanizer](https://github.com/longhang2004/vietnamese-humanizer) của longhang2004.
 
 Giấy phép MIT, xem [LICENSE](LICENSE).
