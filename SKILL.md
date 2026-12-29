@@ -65,9 +65,9 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Words to watch:** các chuyên gia đầu ngành, các tạp chí hàng đầu, phương tiện truyền thông uy tín, được trích dẫn rộng rãi
 **Problem:** AI lists vague authorities instead of concrete citations.
 **Before:**
-> Thuật toán này đã được nhắc đến bởi nhiều chuyên gia đầu ngành và các trang công nghệ uy tín.
+> Thuật toán này được nhiều chuyên gia đầu ngành và các trang công nghệ uy tín nhắc đến, trong đó LeCun et al. [1] phân tích chi tiết khả năng hội tụ.
 **After:**
-> Thuật toán này được phân tích chi tiết trong nghiên cứu của LeCun et al. [1].
+> LeCun et al. [1] phân tích chi tiết khả năng hội tụ của thuật toán này.
 
 ### 3. Shallow analysis with hollow clauses
 
@@ -83,7 +83,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Words to watch:** đột phá, hoàn hảo, mạnh mẽ, toàn diện, tối ưu vượt trội, sâu sắc, phong phú, tuyệt đẹp
 **Problem:** AI uses promotional and emotional adjectives in objective research text.
 **Before:**
-> Giải pháp cung cấp một kiến trúc vi dịch vụ vô cùng mạnh mẽ và hoàn hảo, mang lại trải nghiệm tối ưu vượt trội.
+> Giải pháp cung cấp một kiến trúc vi dịch vụ vô cùng mạnh mẽ và hoàn hảo, giúp giảm độ trễ xử lý dữ liệu và mang lại trải nghiệm tối ưu vượt trội.
 **After:**
 > Giải pháp sử dụng kiến trúc vi dịch vụ để giảm độ trễ xử lý dữ liệu.
 
@@ -92,18 +92,18 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Words to watch:** theo các chuyên gia, nhiều nghiên cứu chỉ ra rằng, giới quan sát nhận định, theo một số nguồn tin
 **Problem:** AI attributes claims to unnamed experts.
 **Before:**
-> Theo các chuyên gia, việc chuyển dịch sang điện toán đám mây là xu hướng tất yếu của mọi doanh nghiệp.
+> Theo các chuyên gia, việc chuyển dịch sang điện toán đám mây là xu hướng tất yếu. Trong khảo sát ở mục 4, 34 trên 40 doanh nghiệp đã chuyển hạ tầng lên đám mây.
 **After:**
-> Khảo sát của Gartner [2] cho thấy 85% doanh nghiệp đang chuyển dịch hạ tầng lên điện toán đám mây.
+> Trong khảo sát ở mục 4, 34 trên 40 doanh nghiệp đã chuyển hạ tầng lên đám mây.
 
 ### 6. Formulaic mandatory sections
 
 **Words to watch:** Bên cạnh những kết quả đạt được, vẫn còn tồn tại một số hạn chế nhất định, trong thời gian tới sẽ tiếp tục hoàn thiện
 **Problem:** Do not delete mandatory academic sections like "Hạn chế và hướng phát triển" (Limitations). Remove the empty cliché and state exact technical constraints.
 **Before:**
-> Mặc dù đạt kết quả khả quan, đề tài vẫn còn một số hạn chế nhất định. Nhóm nghiên cứu sẽ tiếp tục hoàn thiện trong tương lai.
+> Mặc dù đạt kết quả khả quan, đề tài vẫn còn một số hạn chế nhất định như mới thử nghiệm trên 2.000 mẫu và chưa đánh giá trong điều kiện thiếu sáng. Nhóm nghiên cứu sẽ tiếp tục hoàn thiện trong tương lai.
 **After:**
-> Mô hình hiện chỉ thử nghiệm trên tập dữ liệu 2.000 mẫu và chưa đánh giá được hiệu năng trong điều kiện thiếu sáng.
+> Đề tài mới thử nghiệm trên 2.000 mẫu và chưa đánh giá trong điều kiện thiếu sáng.
 
 ---
 
@@ -116,7 +116,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Bài viết đi sâu vào bức tranh toàn cảnh của thị trường bán dẫn, qua đó kiến tạo nền tảng vững chắc cho việc hoạch định chính sách.
 **After:**
-> Bài viết phân tích cấu trúc thị trường bán dẫn và tổng hợp các chính sách hỗ trợ hiện hành.
+> Bài viết phân tích tổng quan thị trường bán dẫn để làm cơ sở cho việc hoạch định chính sách.
 
 ### 8. Avoiding is and are
 
@@ -125,7 +125,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > PostgreSQL đóng vai trò là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở phổ biến.
 **After:**
-> PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở.
+> PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở phổ biến.
 
 ### 9. Repetitive symmetric structures
 
@@ -140,9 +140,9 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 
 **Problem:** Forcing technical points into artificial groups of three or four symmetrical adjectives/nouns.
 **Before:**
-> Giao diện cần đảm bảo tính trực quan, tính thẩm mỹ, tính tương tác và tính bảo mật.
+> Giao diện cần đảm bảo tính trực quan, tính dễ hiểu, tính rõ ràng và tính bảo mật.
 **After:**
-> Giao diện cần trực quan và đảm bảo an toàn thông tin khi thao tác.
+> Giao diện cần trực quan và bảo mật.
 
 ### 11. Synonym cycling and inconsistent naming
 
@@ -151,7 +151,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Nhóm tác giả khảo sát 500 người dùng. Người viết nhận thấy độ trễ cao. Nhà nghiên cứu đề xuất cải tiến thuật toán.
 **After:**
-> Nhóm nghiên cứu khảo sát 500 người dùng, ghi nhận độ trễ hệ thống còn cao và đề xuất hướng tối ưu thuật toán.
+> Nhóm nghiên cứu khảo sát 500 người dùng, nhận thấy độ trễ cao và đề xuất cải tiến thuật toán.
 
 ### 12. False from X to Y ranges
 
@@ -160,7 +160,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Luận văn khảo sát từ cấu trúc vi mạch bán dẫn đến chính sách kinh tế vĩ mô của chính phủ.
 **After:**
-> Luận văn phân tích cấu trúc chuỗi cung ứng vi mạch và các chính sách kinh tế liên quan.
+> Luận văn khảo sát cấu trúc vi mạch bán dẫn và chính sách kinh tế vĩ mô của chính phủ.
 
 ### 13. Passive voice calques and pronouns
 
@@ -169,7 +169,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Dữ liệu được thu thập bởi hệ thống. Bạn có thể thấy nó hoạt động rất nhanh.
 **After:**
-> Hệ thống tự động thu thập dữ liệu với tốc độ xử lý dưới 50ms.
+> Hệ thống thu thập dữ liệu rất nhanh.
 
 ### 14. Terms translated word for word into the wrong field
 
@@ -179,7 +179,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Tổng quan y văn cho thấy vẫn còn khoảng trống trong y văn về khả năng diễn giải của mô hình, và các phương pháp đạt trạng thái nghệ thuật vẫn chưa giải quyết được vấn đề này.
 **After:**
-> Tổng quan tài liệu cho thấy các nghiên cứu trước còn bỏ ngỏ khả năng diễn giải của mô hình, và ngay cả những phương pháp tốt nhất hiện nay cũng chưa giải quyết được vấn đề này.
+> Tổng quan tài liệu cho thấy các nghiên cứu trước còn bỏ ngỏ khả năng diễn giải của mô hình và các phương pháp tốt nhất hiện nay cũng chưa giải quyết được vấn đề này.
 
 ---
 
@@ -191,11 +191,11 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Hệ thống xác thực — vốn phát triển theo chuẩn OAuth 2.0 — cho phép phân quyền chi tiết.
 **After:**
-> Hệ thống xác thực được phát triển theo chuẩn OAuth 2.0, nhờ đó cho phép phân quyền chi tiết.
+> Hệ thống xác thực được phát triển theo chuẩn OAuth 2.0 và cho phép phân quyền chi tiết.
 **Before:**
 > Mô hình đạt độ chính xác 95%; thời gian huấn luyện giảm 30%.
 **After:**
-> Mô hình đạt độ chính xác 95%, đồng thời thời gian huấn luyện giảm 30%.
+> Mô hình đạt độ chính xác 95% và thời gian huấn luyện giảm 30%.
 
 ### 16. Too much bold text
 
@@ -212,7 +212,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 > - **Hiệu năng:** Tốc độ xử lý tăng 20%.
 > - **Chi phí:** Tiết kiệm 15% tài nguyên phần cứng.
 **After:**
-> Việc tối ưu thuật toán giúp tăng tốc độ xử lý thêm 20%, đồng thời tiết kiệm 15% tài nguyên phần cứng.
+> Tốc độ xử lý tăng 20% và tài nguyên phần cứng tiết kiệm được 15%.
 
 ### 18. Title case in headings
 
@@ -228,7 +228,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > 💡 **Kết quả chính:** Mô hình đạt độ chính xác 95%.
 **After:**
-> Kết quả thử nghiệm cho thấy mô hình đạt độ chính xác 95%.
+> Mô hình đạt độ chính xác 95%.
 
 ### 20. Straight quotation marks
 
@@ -245,7 +245,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Tiêu biểu nhất là kỹ thuật Top-$k$ (chỉ giữ lại $k$ từ có xác suất cao nhất) và Top-$p$ hay nucleus sampling, chỉ giữ lại nhóm các từ đứng đầu có tổng xác suất đạt một ngưỡng $p$.
 **After:**
-> Tiêu biểu nhất là hai kỹ thuật Top-$k$ và Top-$p$, hay còn gọi là nucleus sampling. Top-$k$ chỉ giữ lại $k$ từ có xác suất cao nhất, còn Top-$p$ giữ lại nhóm các từ đứng đầu cho tới khi tổng xác suất của chúng chạm một ngưỡng $p$ định trước.
+> Tiêu biểu nhất là hai kỹ thuật Top-$k$ và Top-$p$, hay còn gọi là nucleus sampling. Top-$k$ chỉ giữ lại $k$ từ có xác suất cao nhất, còn Top-$p$ giữ lại nhóm các từ đứng đầu cho tới khi tổng xác suất của chúng đạt một ngưỡng $p$.
 
 ### 22. Cross-references bracketed instead of introduced
 
@@ -265,9 +265,9 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Words to watch:** Chắc chắn rồi!, Dưới đây là, Hy vọng phần trên hữu ích, Hãy cho mình biết nếu...
 **Problem:** Conversational chatbot artifacts remaining in exported reports.
 **Before:**
-> Chắc chắn rồi! Dưới đây là phần mở đầu cho chương 3 của luận văn. Hy vọng nó hữu ích cho bạn!
+> Chắc chắn rồi! Dưới đây là phần mở đầu cho chương 3. Chương này trình bày kiến trúc hệ thống và quy trình xử lý dữ liệu. Hy vọng nó hữu ích cho bạn!
 **After:**
-> Chương 3 trình bày chi tiết về kiến trúc hệ thống và quy trình xử lý dữ liệu.
+> Chương 3 trình bày kiến trúc hệ thống và quy trình xử lý dữ liệu.
 
 ### 24. Knowledge-limit disclaimers and speculative gaps
 
@@ -276,7 +276,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Thông tin chi tiết về thuật toán chưa được công bố công khai, nhiều khả năng nhóm tác giả đã áp dụng kỹ thuật nén mô hình.
 **After:**
-> Nhóm tác giả không công bố chi tiết thông số kỹ thuật của thuật toán.
+> Thông tin chi tiết về thuật toán chưa được công bố.
 
 ### 25. Overly agreeable tone
 
@@ -285,7 +285,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Câu hỏi của bạn rất hay. Bạn hoàn toàn đúng khi nhận định rằng chi phí phần cứng là một rào cản lớn.
 **After:**
-> Chi phí đầu tư phần cứng là một trong những rào cản chính khi triển khai mô hình ở quy mô lớn.
+> Chi phí phần cứng là một rào cản lớn.
 
 ---
 
@@ -298,7 +298,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Nhằm mục đích để nâng cao độ chính xác, việc áp dụng mô hình là điều hết sức cần thiết.
 **After:**
-> Để nâng cao độ chính xác, nghiên cứu áp dụng mô hình mạng nơ-ron tích chập.
+> Để nâng cao độ chính xác, cần áp dụng mô hình.
 
 ### 27. Too many qualifiers
 
@@ -307,15 +307,15 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Kết quả thử nghiệm phần nào có thể xem là tương đối khả quan ở một mức độ nhất định.
 **After:**
-> Kết quả thử nghiệm cho thấy mô hình hoạt động ổn định trên tập kiểm thử.
+> Kết quả thử nghiệm tương đối khả quan.
 
 ### 28. Generic positive endings
 
 **Problem:** Concluding chapters with vague inspirational send-offs instead of technical summaries.
 **Before:**
-> Tương lai tươi sáng đang mở ra cho ngành trí tuệ nhân tạo với những bước tiến vượt bậc hướng tới sự hoàn mỹ.
+> Nghiên cứu đã xây dựng được mô hình phân loại chạy trên thiết bị biên. Tương lai tươi sáng đang mở ra cho ngành trí tuệ nhân tạo với những bước tiến vượt bậc hướng tới sự hoàn mỹ.
 **After:**
-> Nghiên cứu đã hoàn thành mục tiêu xây dựng mô hình phân loại và mở ra hướng tối ưu hóa bộ nhớ cho các thiết bị biên.
+> Nghiên cứu đã xây dựng được mô hình phân loại chạy trên thiết bị biên.
 
 ### 29. Four-character clichés and bureaucratic wordiness
 
@@ -333,14 +333,14 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Vấn đề cốt lõi thực chất nằm ở chỗ các vi dịch vụ giao tiếp qua mạng có độ trễ cao.
 **After:**
-> Độ trễ hệ thống tăng chủ yếu do chi phí truyền thông qua mạng giữa các vi dịch vụ.
+> Các vi dịch vụ giao tiếp qua mạng có độ trễ cao.
 
 ### 31. Announcing the next point
 
 **Words to watch:** Hãy cùng tìm hiểu, Sau đây chúng ta sẽ đi sâu vào, Trước tiên cần khẳng định rằng
 **Problem:** Conversational meta-commentary announcing upcoming sections.
 **Before:**
-> Hãy cùng tìm hiểu cơ chế hoạt động của giao thức TCP.
+> Hãy cùng tìm hiểu cơ chế hoạt động của giao thức TCP. Giao thức này đảm bảo truyền dữ liệu tin cậy thông qua cơ chế bắt tay ba bước.
 **After:**
 > Giao thức TCP đảm bảo truyền dữ liệu tin cậy thông qua cơ chế bắt tay ba bước.
 
@@ -358,9 +358,9 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 
 **Problem:** Describing discarded iterations in present-tense technical documentation.
 **Before:**
-> Hàm này được viết lại để thay thế cho cách tiếp cận cũ vốn chạy vòng lặp tốn O(n²).
+> Hàm này được viết lại để dùng bảng băm với độ phức tạp tìm kiếm O(1), thay cho cách tiếp cận cũ chạy vòng lặp tốn O(n²).
 **After:**
-> Hàm sử dụng cấu trúc bảng băm để đạt độ phức tạp tìm kiếm O(1).
+> Hàm dùng bảng băm với độ phức tạp tìm kiếm O(1).
 
 ### 34. Dramatic fragments and clipped sentence runs
 
@@ -368,7 +368,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Hệ thống không ghi nhận lỗi. Không cảnh báo. Chỉ âm thầm ghi log.
 **After:**
-> Hệ thống không ghi nhận lỗi và không phát cảnh báo, mà chỉ âm thầm lưu vào nhật ký hoạt động.
+> Hệ thống không ghi nhận lỗi và không cảnh báo mà chỉ âm thầm ghi log.
 
 ### 35. Formulaic sayings
 
@@ -377,7 +377,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Dữ liệu sạch là chiếc chìa khóa vạn năng mở ra cánh cửa thành công cho mô hình học máy.
 **After:**
-> Chất lượng dữ liệu tiền xử lý quyết định trực tiếp đến độ chính xác của mô hình học máy.
+> Mô hình học máy cần dữ liệu sạch để đạt kết quả tốt.
 
 ### 36. Fake-candid openings
 
@@ -386,7 +386,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Thành thật mà nói, việc tối ưu thời gian phản hồi là một thách thức không hề đơn giản.
 **After:**
-> Tối ưu thời gian phản hồi là thách thức kỹ thuật lớn trong hệ thống phân tán.
+> Tối ưu thời gian phản hồi là một thách thức không đơn giản.
 
 ### 37. Answering objections no one raised
 
@@ -395,7 +395,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Điều này không có nghĩa là chúng tôi phủ nhận vai trò của cơ sở dữ liệu quan hệ, nhưng cơ sở dữ liệu NoSQL phù hợp hơn trong trường hợp này.
 **After:**
-> Cơ sở dữ liệu NoSQL phù hợp hơn với yêu cầu lưu trữ dữ liệu phi cấu trúc của đề tài.
+> Cơ sở dữ liệu NoSQL phù hợp hơn trong trường hợp này.
 
 ### 38. Rejecting fake alternatives
 
@@ -404,7 +404,7 @@ When you can run shell commands, run `python scripts/kiem_tra.py <file>` first t
 **Before:**
 > Một phương án dễ nghĩ đến là khởi động lại dịch vụ hàng giờ để xóa bộ nhớ tạm, nhưng điều đó làm gián đoạn người dùng. Hệ thống áp dụng cơ chế giải phóng bộ nhớ tự động.
 **After:**
-> Hệ thống áp dụng cơ chế tự động giải phóng bộ nhớ định kỳ trong lúc vận hành để tránh gián đoạn dịch vụ.
+> Hệ thống áp dụng cơ chế giải phóng bộ nhớ tự động để tránh gián đoạn người dùng.
 
 ---
 
@@ -419,16 +419,16 @@ These three appear most after a rewrite asked to sound "more academic", so check
 **Before:**
 > Kết quả được tường minh hóa trong Bảng 4.2, song phương pháp đề xuất vẫn khuyết khả năng xử lý dữ liệu thời gian thực, và điều này hiển nhiên không làm suy xuyển giá trị của nghiên cứu.
 **After:**
-> Bảng 4.2 trình bày kết quả thử nghiệm. Tuy nhiên, phương pháp đề xuất chưa xử lý được dữ liệu thời gian thực, và hạn chế này không làm giảm giá trị của nghiên cứu.
+> Bảng 4.2 trình bày kết quả. Phương pháp đề xuất chưa xử lý được dữ liệu thời gian thực nhưng hạn chế này không làm giảm giá trị của nghiên cứu.
 
 ### 40. Narrating the writer's reasoning
 
 **Words to watch:** đọc theo cột, đọc theo hàng, hiện ra bằng mắt, phát biểu được thành, nên phần đó không nhắc lại tại đây
 **Problem:** The text describes how the writer reads a table or builds an argument, when the reader needs only what the table shows. Outline notes and the reasons behind a layout belong to the writer. State the finding.
 **Before:**
-> Đọc theo cột, cột nào cũng đã có thuật toán đạt yêu cầu. Đọc theo hàng thì không hàng nào đạt đủ, và chỗ trống hiện ra bằng mắt thay vì phải khẳng định bằng lời.
+> Đọc theo cột, cột nào cũng đã có thuật toán đạt yêu cầu. Đọc theo hàng thì không hàng nào đạt đủ bốn tiêu chí, và chỗ trống hiện ra bằng mắt thay vì phải khẳng định bằng lời.
 **After:**
-> Tiêu chí nào trong bảng cũng có ít nhất một thuật toán đáp ứng, nhưng chưa thuật toán nào đáp ứng đủ cả bốn tiêu chí.
+> Tiêu chí nào trong bảng cũng có ít nhất một thuật toán đáp ứng nhưng chưa thuật toán nào đáp ứng đủ cả bốn tiêu chí.
 
 ### 41. English idioms in Vietnamese words
 
@@ -437,7 +437,7 @@ These three appear most after a rewrite asked to sound "more academic", so check
 **Before:**
 > Ba kỹ thuật nén đều chạm vào bài toán tiết kiệm băng thông ở một điểm nào đó, nhưng không kỹ thuật nào phủ hết, và bộ nén chỉ được thả vào ở tầng truyền tải.
 **After:**
-> Ba kỹ thuật nén đều giải quyết một phần bài toán tiết kiệm băng thông, tuy nhiên chưa kỹ thuật nào giải quyết đầy đủ, và bộ nén chỉ được đưa vào ở tầng truyền tải.
+> Ba kỹ thuật nén đều giải quyết một phần bài toán tiết kiệm băng thông, tuy nhiên chưa kỹ thuật nào giải quyết đầy đủ. Bộ nén chỉ được đưa vào ở tầng truyền tải.
 
 ---
 

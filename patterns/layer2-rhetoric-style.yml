@@ -52,9 +52,9 @@
       - "phương tiện truyền thông uy tín"
       - "được trích dẫn rộng rãi"
   bad_examples:
-    - "Thuật toán này đã được nhắc đến bởi nhiều chuyên gia đầu ngành và các trang công nghệ uy tín."
+    - "Thuật toán này được nhiều chuyên gia đầu ngành và các trang công nghệ uy tín nhắc đến, trong đó LeCun et al. [1] phân tích chi tiết khả năng hội tụ."
   good_examples:
-    - "Thuật toán này được phân tích chi tiết trong nghiên cứu của LeCun et al. [1]."
+    - "LeCun et al. [1] phân tích chi tiết khả năng hội tụ của thuật toán này."
 
 - id: VA-L2-03
   name: Shallow Analysis with Hollow Clauses
@@ -101,7 +101,7 @@
       - "phong phú"
       - "tuyệt đẹp"
   bad_examples:
-    - "Giải pháp cung cấp một kiến trúc vi dịch vụ vô cùng mạnh mẽ và hoàn hảo, mang lại trải nghiệm tối ưu vượt trội."
+    - "Giải pháp cung cấp một kiến trúc vi dịch vụ vô cùng mạnh mẽ và hoàn hảo, giúp giảm độ trễ xử lý dữ liệu và mang lại trải nghiệm tối ưu vượt trội."
   good_examples:
     - "Giải pháp sử dụng kiến trúc vi dịch vụ để giảm độ trễ xử lý dữ liệu."
 
@@ -124,9 +124,9 @@
       - "giới quan sát nhận định"
       - "theo một số nguồn tin"
   bad_examples:
-    - "Theo các chuyên gia, việc chuyển dịch sang điện toán đám mây là xu hướng tất yếu của mọi doanh nghiệp."
+    - "Theo các chuyên gia, việc chuyển dịch sang điện toán đám mây là xu hướng tất yếu. Trong khảo sát ở mục 4, 34 trên 40 doanh nghiệp đã chuyển hạ tầng lên đám mây."
   good_examples:
-    - "Khảo sát của Gartner [2] cho thấy 85% doanh nghiệp đang chuyển dịch hạ tầng lên điện toán đám mây."
+    - "Trong khảo sát ở mục 4, 34 trên 40 doanh nghiệp đã chuyển hạ tầng lên đám mây."
 
 - id: VA-L2-06
   name: Formulaic Mandatory Sections Fluff
@@ -145,9 +145,9 @@
       - "vẫn còn tồn tại một số hạn chế nhất định"
       - "trong thời gian tới sẽ tiếp tục hoàn thiện"
   bad_examples:
-    - "Mặc dù đạt kết quả khả quan, đề tài vẫn còn một số hạn chế nhất định. Nhóm nghiên cứu sẽ tiếp tục hoàn thiện trong tương lai."
+    - "Mặc dù đạt kết quả khả quan, đề tài vẫn còn một số hạn chế nhất định như mới thử nghiệm trên 2.000 mẫu và chưa đánh giá trong điều kiện thiếu sáng. Nhóm nghiên cứu sẽ tiếp tục hoàn thiện trong tương lai."
   good_examples:
-    - "Mô hình hiện chỉ thử nghiệm trên tập dữ liệu 2.000 mẫu và chưa đánh giá được hiệu năng trong điều kiện thiếu sáng."
+    - "Đề tài mới thử nghiệm trên 2.000 mẫu và chưa đánh giá trong điều kiện thiếu sáng."
 
 - id: VA-L2-07
   name: Overused AI Words and Stock Clichés
@@ -177,7 +177,7 @@
   bad_examples:
     - "Bài viết đi sâu vào bức tranh toàn cảnh của thị trường bán dẫn, qua đó kiến tạo nền tảng vững chắc cho việc hoạch định chính sách."
   good_examples:
-    - "Bài viết phân tích cấu trúc thị trường bán dẫn và tổng hợp các chính sách hỗ trợ hiện hành."
+    - "Bài viết phân tích tổng quan thị trường bán dẫn để làm cơ sở cho việc hoạch định chính sách."
 
 - id: VA-L2-08
   name: Avoiding Is and Are (Là / Có)
@@ -200,7 +200,7 @@
   bad_examples:
     - "PostgreSQL đóng vai trò là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở phổ biến."
   good_examples:
-    - "PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở."
+    - "PostgreSQL là hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở phổ biến."
 
 - id: VA-L2-09
   name: Repetitive Symmetric Structures
@@ -233,9 +233,9 @@
   che_do: [hoc-thuat, ky-thuat]
   description: Avoid forcing technical descriptions into rigid triads or quartets of abstract nouns/adjectives.
   bad_examples:
-    - "Giao diện cần đảm bảo tính trực quan, tính thẩm mỹ, tính tương tác và tính bảo mật."
+    - "Giao diện cần đảm bảo tính trực quan, tính dễ hiểu, tính rõ ràng và tính bảo mật."
   good_examples:
-    - "Giao diện cần trực quan và đảm bảo an toàn thông tin khi thao tác."
+    - "Giao diện cần trực quan và bảo mật."
 
 - id: VA-L2-11
   name: Synonym Cycling and Inconsistent Naming
@@ -251,7 +251,7 @@
   bad_examples:
     - "Nhóm tác giả khảo sát 500 người dùng. Người viết nhận thấy độ trễ cao. Nhà nghiên cứu đề xuất cải tiến thuật toán."
   good_examples:
-    - "Nhóm nghiên cứu khảo sát 500 người dùng, ghi nhận độ trễ hệ thống còn cao và đề xuất hướng tối ưu thuật toán."
+    - "Nhóm nghiên cứu khảo sát 500 người dùng, nhận thấy độ trễ cao và đề xuất cải tiến thuật toán."
 
 - id: VA-L2-12
   name: False From X to Y Ranges
@@ -272,7 +272,7 @@
   bad_examples:
     - "Luận văn khảo sát từ cấu trúc vi mạch bán dẫn đến chính sách kinh tế vĩ mô của chính phủ."
   good_examples:
-    - "Luận văn phân tích cấu trúc chuỗi cung ứng vi mạch và các chính sách kinh tế liên quan."
+    - "Luận văn khảo sát cấu trúc vi mạch bán dẫn và chính sách kinh tế vĩ mô của chính phủ."
 
 - id: VA-L2-13
   name: Passive Voice Calques and Pronouns
@@ -294,7 +294,7 @@
   bad_examples:
     - "Dữ liệu được thu thập bởi hệ thống. Bạn có thể thấy nó hoạt động rất nhanh."
   good_examples:
-    - "Hệ thống tự động thu thập dữ liệu với tốc độ xử lý dưới 50ms."
+    - "Hệ thống thu thập dữ liệu rất nhanh."
 
 - id: VA-L2-14
   name: Em and En Dashes Inside Sentences
@@ -313,7 +313,7 @@
   bad_examples:
     - "Hệ thống xác thực — vốn phát triển theo chuẩn OAuth 2.0 — cho phép phân quyền chi tiết."
   good_examples:
-    - "Hệ thống xác thực được phát triển theo chuẩn OAuth 2.0, nhờ đó cho phép phân quyền chi tiết."
+    - "Hệ thống xác thực được phát triển theo chuẩn OAuth 2.0 và cho phép phân quyền chi tiết."
 
 - id: VA-L2-15
   name: Too Much Bold Text
@@ -345,7 +345,7 @@
   bad_examples:
     - "- **Hiệu năng:** Tốc độ xử lý tăng 20%.\n- **Chi phí:** Tiết kiệm 15% tài nguyên phần cứng."
   good_examples:
-    - "Việc tối ưu thuật toán giúp tăng tốc độ xử lý thêm 20%, đồng thời tiết kiệm 15% tài nguyên phần cứng."
+    - "Tốc độ xử lý tăng 20% và tài nguyên phần cứng tiết kiệm được 15%."
 
 - id: VA-L2-17
   name: Title Case in Headings
@@ -377,7 +377,7 @@
   bad_examples:
     - "💡 **Kết quả chính:** Mô hình đạt độ chính xác 95%."
   good_examples:
-    - "Kết quả thử nghiệm cho thấy mô hình đạt độ chính xác 95%."
+    - "Mô hình đạt độ chính xác 95%."
 
 - id: VA-L2-19
   name: Straight Quotation Marks Replacement
@@ -418,9 +418,9 @@
       - "Hy vọng phần trên hữu ích"
       - "Hãy cho mình biết nếu"
   bad_examples:
-    - "Chắc chắn rồi! Dưới đây là phần mở đầu cho chương 3 của luận văn. Hy vọng nó hữu ích cho bạn!"
+    - "Chắc chắn rồi! Dưới đây là phần mở đầu cho chương 3. Chương này trình bày kiến trúc hệ thống và quy trình xử lý dữ liệu. Hy vọng nó hữu ích cho bạn!"
   good_examples:
-    - "Chương 3 trình bày chi tiết về kiến trúc hệ thống và quy trình xử lý dữ liệu."
+    - "Chương 3 trình bày kiến trúc hệ thống và quy trình xử lý dữ liệu."
 
 - id: VA-L2-21
   name: Knowledge-Limit Disclaimers and Guesses
@@ -441,7 +441,7 @@
   bad_examples:
     - "Thông tin chi tiết về thuật toán chưa được công bố công khai, nhiều khả năng nhóm tác giả đã áp dụng kỹ thuật nén mô hình."
   good_examples:
-    - "Nhóm tác giả không công bố chi tiết thông số kỹ thuật của thuật toán."
+    - "Thông tin chi tiết về thuật toán chưa được công bố."
 
 - id: VA-L2-22
   name: Overly Agreeable Flattery Tone
@@ -461,7 +461,7 @@
   bad_examples:
     - "Câu hỏi của bạn rất hay. Bạn hoàn toàn đúng khi nhận định rằng chi phí phần cứng là một rào cản lớn."
   good_examples:
-    - "Chi phí đầu tư phần cứng là một trong những rào cản chính khi triển khai mô hình ở quy mô lớn."
+    - "Chi phí phần cứng là một rào cản lớn."
 
 - id: VA-L2-23
   name: Wordy Filler Phrases
@@ -484,7 +484,7 @@
   bad_examples:
     - "Nhằm mục đích để nâng cao độ chính xác, việc áp dụng mô hình là điều hết sức cần thiết."
   good_examples:
-    - "Để nâng cao độ chính xác, nghiên cứu áp dụng mô hình mạng nơ-ron tích chập."
+    - "Để nâng cao độ chính xác, cần áp dụng mô hình."
 
 - id: VA-L2-24
   name: Excessive Qualifiers and Hedging
@@ -519,7 +519,7 @@
   bad_examples:
     - "Kết quả thử nghiệm phần nào có thể xem là tương đối khả quan ở một mức độ nhất định."
   good_examples:
-    - "Kết quả thử nghiệm cho thấy mô hình hoạt động ổn định trên tập kiểm thử."
+    - "Kết quả thử nghiệm tương đối khả quan."
 
 - id: VA-L2-25
   name: Generic Inspirational Endings
@@ -533,9 +533,9 @@
   che_do: [hoc-thuat]
   description: Conclude sections on concrete technical findings rather than generic inspirational optimism.
   bad_examples:
-    - "Tương lai tươi sáng đang mở ra cho ngành trí tuệ nhân tạo với những bước tiến vượt bậc hướng tới sự hoàn mỹ."
+    - "Nghiên cứu đã xây dựng được mô hình phân loại chạy trên thiết bị biên. Tương lai tươi sáng đang mở ra cho ngành trí tuệ nhân tạo với những bước tiến vượt bậc hướng tới sự hoàn mỹ."
   good_examples:
-    - "Nghiên cứu đã hoàn thành mục tiêu xây dựng mô hình phân loại và mở ra hướng tối ưu hóa bộ nhớ cho các thiết bị biên."
+    - "Nghiên cứu đã xây dựng được mô hình phân loại chạy trên thiết bị biên."
 
 - id: VA-L2-26
   name: Four-Character Clichés and Helper Verbs
@@ -579,7 +579,7 @@
   bad_examples:
     - "Vấn đề cốt lõi thực chất nằm ở chỗ các vi dịch vụ giao tiếp qua mạng có độ trễ cao."
   good_examples:
-    - "Độ trễ hệ thống tăng chủ yếu do chi phí truyền thông qua mạng giữa các vi dịch vụ."
+    - "Các vi dịch vụ giao tiếp qua mạng có độ trễ cao."
 
 - id: VA-L2-28
   name: Announcing the Next Point
@@ -598,7 +598,7 @@
       - "Sau đây chúng ta sẽ đi sâu vào"
       - "Trước tiên cần khẳng định rằng"
   bad_examples:
-    - "Hãy cùng tìm hiểu cơ chế hoạt động của giao thức TCP."
+    - "Hãy cùng tìm hiểu cơ chế hoạt động của giao thức TCP. Giao thức này đảm bảo truyền dữ liệu tin cậy thông qua cơ chế bắt tay ba bước."
   good_examples:
     - "Giao thức TCP đảm bảo truyền dữ liệu tin cậy thông qua cơ chế bắt tay ba bước."
 
@@ -630,9 +630,9 @@
   che_do: [hoc-thuat, ky-thuat]
   description: Describe current technical behavior rather than recounting replaced historical iterations.
   bad_examples:
-    - "Hàm này được viết lại để thay thế cho cách tiếp cận cũ vốn chạy vòng lặp tốn O(n²)."
+    - "Hàm này được viết lại để dùng bảng băm với độ phức tạp tìm kiếm O(1), thay cho cách tiếp cận cũ chạy vòng lặp tốn O(n²)."
   good_examples:
-    - "Hàm sử dụng cấu trúc bảng băm để đạt độ phức tạp tìm kiếm O(1)."
+    - "Hàm dùng bảng băm với độ phức tạp tìm kiếm O(1)."
 
 - id: VA-L2-31
   name: Dramatic Fragments and Clipped Cadence
@@ -648,7 +648,7 @@
   bad_examples:
     - "Hệ thống không ghi nhận lỗi. Không cảnh báo. Chỉ âm thầm ghi log."
   good_examples:
-    - "Hệ thống không ghi nhận lỗi và không phát cảnh báo, mà chỉ âm thầm lưu vào nhật ký hoạt động."
+    - "Hệ thống không ghi nhận lỗi và không cảnh báo mà chỉ âm thầm ghi log."
 
 - id: VA-L2-32
   name: Formulaic Metaphorical Sayings
@@ -670,7 +670,7 @@
   bad_examples:
     - "Dữ liệu sạch là chiếc chìa khóa vạn năng mở ra cánh cửa thành công cho mô hình học máy."
   good_examples:
-    - "Chất lượng dữ liệu tiền xử lý quyết định trực tiếp đến độ chính xác của mô hình học máy."
+    - "Mô hình học máy cần dữ liệu sạch để đạt kết quả tốt."
 
 - id: VA-L2-33
   name: Fake-Candid Theatrical Openings
@@ -691,7 +691,7 @@
   bad_examples:
     - "Thành thật mà nói, việc tối ưu thời gian phản hồi là một thách thức không hề đơn giản."
   good_examples:
-    - "Tối ưu thời gian phản hồi là thách thức kỹ thuật lớn trong hệ thống phân tán."
+    - "Tối ưu thời gian phản hồi là một thách thức không đơn giản."
 
 - id: VA-L2-34
   name: Answering Unraised Objections
@@ -712,7 +712,7 @@
   bad_examples:
     - "Điều này không có nghĩa là chúng tôi phủ nhận vai trò của cơ sở dữ liệu quan hệ, nhưng cơ sở dữ liệu NoSQL phù hợp hơn trong trường hợp này."
   good_examples:
-    - "Cơ sở dữ liệu NoSQL phù hợp hơn với yêu cầu lưu trữ dữ liệu phi cấu trúc của đề tài."
+    - "Cơ sở dữ liệu NoSQL phù hợp hơn trong trường hợp này."
 
 - id: VA-L2-35
   name: Rejecting Fake Strawman Alternatives
@@ -733,7 +733,7 @@
   bad_examples:
     - "Một phương án dễ nghĩ đến là khởi động lại dịch vụ hàng giờ để xóa bộ nhớ tạm, nhưng điều đó làm gián đoạn người dùng. Hệ thống áp dụng cơ chế giải phóng bộ nhớ tự động."
   good_examples:
-    - "Hệ thống áp dụng cơ chế tự động giải phóng bộ nhớ định kỳ trong lúc vận hành để tránh gián đoạn dịch vụ."
+    - "Hệ thống áp dụng cơ chế giải phóng bộ nhớ tự động để tránh gián đoạn người dùng."
 
 - id: VA-L2-36
   name: Diễn giải nhét trong ngoặc đơn
@@ -804,7 +804,7 @@
   bad_examples:
     - "Kết quả được tường minh hóa trong Bảng 4.2, song phương pháp đề xuất vẫn khuyết khả năng xử lý dữ liệu thời gian thực, và điều này hiển nhiên không làm suy xuyển giá trị của nghiên cứu."
   good_examples:
-    - "Bảng 4.2 trình bày kết quả thử nghiệm. Tuy nhiên, phương pháp đề xuất chưa xử lý được dữ liệu thời gian thực, và hạn chế này không làm giảm giá trị của nghiên cứu."
+    - "Bảng 4.2 trình bày kết quả. Phương pháp đề xuất chưa xử lý được dữ liệu thời gian thực nhưng hạn chế này không làm giảm giá trị của nghiên cứu."
 
 - id: VA-L2-39
   name: Kể cách tác giả suy nghĩ thay vì nêu kết quả
@@ -824,9 +824,9 @@
       - "đọc theo hàng"
       - "hiện ra bằng mắt"
   bad_examples:
-    - "Đọc theo cột, cột nào cũng đã có thuật toán đạt yêu cầu. Đọc theo hàng thì không hàng nào đạt đủ, và chỗ trống hiện ra bằng mắt thay vì phải khẳng định bằng lời."
+    - "Đọc theo cột, cột nào cũng đã có thuật toán đạt yêu cầu. Đọc theo hàng thì không hàng nào đạt đủ bốn tiêu chí, và chỗ trống hiện ra bằng mắt thay vì phải khẳng định bằng lời."
   good_examples:
-    - "Tiêu chí nào trong bảng cũng có ít nhất một thuật toán đáp ứng, nhưng chưa thuật toán nào đáp ứng đủ cả bốn tiêu chí."
+    - "Tiêu chí nào trong bảng cũng có ít nhất một thuật toán đáp ứng nhưng chưa thuật toán nào đáp ứng đủ cả bốn tiêu chí."
 
 - id: VA-L2-40
   name: Ẩn dụ tiếng Anh mặc áo tiếng Việt
@@ -843,4 +843,4 @@
   bad_examples:
     - "Ba kỹ thuật nén đều chạm vào bài toán tiết kiệm băng thông ở một điểm nào đó, nhưng không kỹ thuật nào phủ hết, và bộ nén chỉ được thả vào ở tầng truyền tải."
   good_examples:
-    - "Ba kỹ thuật nén đều giải quyết một phần bài toán tiết kiệm băng thông, tuy nhiên chưa kỹ thuật nào giải quyết đầy đủ, và bộ nén chỉ được đưa vào ở tầng truyền tải."
+    - "Ba kỹ thuật nén đều giải quyết một phần bài toán tiết kiệm băng thông, tuy nhiên chưa kỹ thuật nào giải quyết đầy đủ. Bộ nén chỉ được đưa vào ở tầng truyền tải."

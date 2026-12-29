@@ -80,6 +80,22 @@ if pattern_numbers != list(range(1, PATTERN_COUNT + 1)):
         f"Number SKILL.md patterns from 1 through {PATTERN_COUNT}: {pattern_numbers}"
     )
 
+# Numbers and citation tags in an "After" example must come from its "Before".
+# Names and other invented facts still need a human check.
+example_pairs = re.findall(
+    r"\*\*Before:\*\*\n((?:>.*\n)+)\*\*After:\*\*\n((?:>.*(?:\n|\Z))+)", SKILL
+)
+if len(example_pairs) != SKILL.count("**After:**"):
+    raise SystemExit("Follow each **Before:** quote in SKILL.md with an **After:** quote")
+for before, after in example_pairs:
+    known = set(re.findall(r"\d+(?:[.,]\d+)*", before))
+    invented = set(re.findall(r"\d+(?:[.,]\d+)*", after)) - known
+    if invented:
+        raise SystemExit(
+            f"Remove numbers that are not in the Before example: {sorted(invented)} in {after.strip()}"
+        )
+
+
 def group_patterns(text: str, heading: str, row: str) -> dict[str, list[int]]:
     """Map each section heading to the pattern numbers listed under it."""
     groups: dict[str, list[int]] = {}

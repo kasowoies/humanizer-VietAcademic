@@ -23,7 +23,7 @@
       "VA-L1-11"
     ],
     "expected_output_mode": "clean_rewrite",
-    "expected_output": "Hệ thống xác thực được phát triển dựa trên chuẩn OAuth 2.0, nhờ đó cho phép phân quyền người dùng chi tiết, đồng thời dữ liệu do thuật toán AES-256 mã hóa tự động và đạt độ chính xác 94,7% trên tập kiểm thử [1].",
+    "expected_output": "Hệ thống xác thực được phát triển dựa trên chuẩn OAuth 2.0 và cho phép phân quyền người dùng chi tiết. Dữ liệu do thuật toán AES-256 mã hóa và đạt độ chính xác 94,7% trên tập kiểm thử [1].",
     "must_preserve": [
       "94,7%",
       "[1]",
@@ -60,7 +60,7 @@
       "VA-L2-32"
     ],
     "expected_output_mode": "clean_rewrite",
-    "expected_output": "Mô hình Transformer được ứng dụng phổ biến trong các bài toán xử lý ngôn ngữ tự nhiên hiện đại.",
+    "expected_output": "Mô hình Transformer được dùng trong xử lý ngôn ngữ tự nhiên.",
     "must_preserve": [
       "Transformer",
       "xử lý ngôn ngữ tự nhiên"
@@ -261,7 +261,7 @@
       "VA-L2-36"
     ],
     "expected_output_mode": "clean_rewrite",
-    "expected_output": "Tiêu biểu nhất là hai kỹ thuật Top-k và Top-p, hay còn gọi là nucleus sampling. Top-k chỉ giữ lại k từ có xác suất cao nhất, còn Top-p giữ lại nhóm các từ đứng đầu cho tới khi tổng xác suất của chúng chạm một ngưỡng p định trước.",
+    "expected_output": "Tiêu biểu nhất là hai kỹ thuật Top-k và Top-p, hay còn gọi là nucleus sampling. Top-k chỉ giữ lại k từ có xác suất cao nhất, còn Top-p giữ lại nhóm các từ đứng đầu cho tới khi tổng xác suất của chúng đạt một ngưỡng p nhất định.",
     "must_preserve": [
       "Top-k",
       "Top-p",
