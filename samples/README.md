@@ -33,4 +33,4 @@ Nhắn agent: "Học giọng văn từ bài mẫu của mình". Skill rút patte
 
 ## Bài chưa công bố
 
-Repo của skill không theo dõi bài bạn bỏ vào đây. Nếu dự án của bạn công khai, hãy thêm `humanizer-samples/` vào `.gitignore` của dự án đó.
+Repo của skill không theo dõi bài bạn bỏ vào đây.
